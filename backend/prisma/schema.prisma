@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  level        Int      @default(1)
+  xp           Int      @default(0)
+  gold         Int      @default(0)
+  hp           Int      @default(50)
+  maxHp        Int      @default(50)
+  strength     Int      @default(10)
+  intelligence Int      @default(10)
+  vitality     Int      @default(10)
+  luck         Int      @default(10)
+  charisma     Int      @default(10)
+  discipline   Int      @default(10)
+  avatarUrl    String?
+
+  tasks         Task[]
+  rewards       Reward[]
+  inventoryItems InventoryItem[]
+  guildMembers  GuildMember[]
+  guildMessages GuildMessage[]
+  guildRequests GuildRequest[]
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Task {
+  id              String    @id @default(uuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type            String    // "habit", "daily", "todo"
+  title           String
+  goldReward      Int       @default(0) // Replacing difficulty
+  attributeTag    String?   // "strength", "intelligence", "vitality", "charisma", "discipline"
+  streak          Int       @default(0)
+  completedToday  Boolean   @default(false)
+  isCompleted     Boolean   @default(false) // For one-off To-Dos
+  lastCompletedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  completions     TaskCompletion[]
+}
+
+model TaskCompletion {
+  id        String   @id @default(uuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId    String
+  date      String   // Stored as YYYY-MM-DD
+  createdAt DateTime @default(now())
+}
+
+model Reward {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  cost        Int
+  icon        String   // Material symbols icon string
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Guild {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  isPrivate   Boolean  @default(false)
+  maxMembers  Int      @default(50)
+  imageUrl    String?
+  members     GuildMember[]
+  messages    GuildMessage[]
+  requests    GuildRequest[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model GuildMember {
+  guildId   String
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String   @default("member") // "leader", "member"
+  createdAt DateTime @default(now())
+
+  @@id([guildId, userId])
+}
+
+model GuildMessage {
+  id        String   @id @default(uuid())
+  guildId   String
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model InventoryItem {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  icon        String
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+model GuildRequest {
+  id        String   @id @default(uuid())
+  guildId   String
+  guild     Guild    @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    String   @default("PENDING") // PENDING, ACCEPTED, REJECTED
+  createdAt DateTime @default(now())
+  
+  @@unique([guildId, userId])
+}

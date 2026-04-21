@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pixel Quest - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Public+Sans:wght@300;400;500;600;700&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#fb5151",
+                        "inverse-surface": "#0e0e0b",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#383833",
+                        "inverse-primary": "#69f6b8",
+                        "outline": "#82807b",
+                        "on-tertiary-fixed": "#001a29",
+                        "surface-container-low": "#fcf9f1",
+                        "tertiary-dim": "#005e88",
+                        "surface-tint": "#00734e",
+                        "primary-dim": "#006544",
+                        "surface-container-highest": "#ebe8df",
+                        "surface-container-high": "#f0eee5",
+                        "surface-bright": "#fdffda",
+                        "tertiary-fixed-dim": "#25adf1",
+                        "on-error": "#ffffff",
+                        "on-background": "#383833",
+                        "on-primary-container": "#005a3c",
+                        "error-dim": "#9f0519",
+                        "inverse-on-surface": "#9f9d97",
+                        "tertiary-container": "#40bbff",
+                        "secondary-fixed": "#ffca51",
+                        "tertiary-fixed": "#40bbff",
+                        "on-tertiary-container": "#00344d",
+                        "primary-fixed-dim": "#58e7ab",
+                        "error": "#c0262d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#65645f",
+                        "on-primary-fixed": "#00452d",
+                        "outline-variant": "#bbb9b3",
+                        "surface": "#fdffda",
+                        "on-primary-fixed-variant": "#006544",
+                        "surface-variant": "#ebe8df",
+                        "on-tertiary-fixed-variant": "#003d5a",
+                        "primary-container": "#69f6b8",
+                        "secondary-container": "#ffca51",
+                        "surface-dim": "#e5e2d9",
+                        "tertiary": "#006b99",
+                        "secondary-dim": "#715300",
+                        "secondary": "#815f00",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#f6ba1e",
+                        "on-secondary-fixed-variant": "#684c00",
+                        "on-secondary-container": "#5c4300",
+                        "on-error-container": "#570008",
+                        "primary": "#00734e",
+                        "surface-container": "#f6f3eb",
+                        "background": "#fdffda",
+                        "on-secondary-fixed": "#443100",
+                        "primary-fixed": "#69f6b8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"],
+                        "pixel": ["'Press Start 2P'"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .pixel-border {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
+        }
+        .pixel-button-shadow {
+            box-shadow: 4px 4px 0px 0px #006544;
+        }
+        .pixel-button-shadow-secondary {
+            box-shadow: 4px 4px 0px 0px #715300;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background selection:bg-primary-container">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-[#f6f3eb] dark:bg-stone-800 border-r-4 border-[#bbb9b3] dark:border-stone-700 p-4 space-y-4">
+<div class="flex flex-col items-center py-6 space-y-2">
+<div class="w-20 h-20 bg-surface-container-highest border-4 border-outline relative">
+<img alt="Hero Portrait" class="w-full h-full object-cover" data-alt="pixel art character portrait of a paladin with shining silver armor and a determined expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE0BiH9K3bYxGb0BnTNUpilTL7hyj9nigSTiAREB3qZYkN6bYRNeeu9OuWx4jzcl0hQoWFnBvGzCPhXp_OL9RyHAb3KchHDzJqUJC3NQHCjZCbD46xy4kV-POJCzHx6IUOLZvL1i7EQUs27RUKLLyVc8kv8ksJCEV1JZJHkUSaW1JIDfDWYF2239kvXD9VceJ4Shb_MurgNar0lGhB1ryEZUK7B-BToWnBsCug5t7ueMviBOi7qgHdn8bma-QzxRy1UiroqWpcPUxv"/>
+</div>
+<h3 class="font-pixel text-[10px] text-primary text-center">Level 15 Paladin</h3>
+<p class="font-headline font-bold uppercase text-[10px] tracking-widest text-on-surface-variant">The Quest Log</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center space-x-3 p-3 bg-[#00734e] text-white shadow-[4px_4px_0px_0px_#006544] font-headline uppercase text-sm tracking-widest active:translate-x-2 active:translate-y-2" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Tavern</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-stone-700 dark:text-stone-300 hover:bg-[#f0eee5] dark:hover:bg-stone-700 font-headline uppercase text-sm tracking-widest transition-all hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span>Market</span>
+</a>
+<a class="flex items-center space-x-3 p-3 text-stone-700 dark:text-stone-300 hover:bg-[#f0eee5] dark:hover:bg-stone-700 font-headline uppercase text-sm tracking-widest transition-all hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span>Stats</span>
+</a>
+</nav>
+<button class="bg-secondary-container p-3 font-headline font-bold uppercase text-sm tracking-widest text-on-secondary-container shadow-[4px_4px_0px_0px_#715300] hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2">
+                New Quest
+            </button>
+<div class="pt-4 border-t-2 border-outline-variant space-y-1">
+<a class="flex items-center space-x-3 p-2 text-stone-700 font-headline uppercase text-[10px] tracking-widest hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center space-x-3 p-2 text-stone-700 font-headline uppercase text-[10px] tracking-widest hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-[#fdffda] dark:bg-stone-900 border-b-4 border-[#bbb9b3] dark:border-stone-700 flex justify-between items-center w-full px-6 py-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] z-10">
+<div class="flex items-center gap-4">
+<h1 class="text-2xl font-black text-[#00734e] dark:text-emerald-500 uppercase font-headline tracking-tight">Pixel Quest</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex space-x-4">
+<span class="material-symbols-outlined text-[#00734e] hover:bg-[#f6f3eb] p-2 transition-all cursor-pointer active:translate-x-1 active:translate-y-1" data-icon="favorite">favorite</span>
+<span class="material-symbols-outlined text-[#00734e] hover:bg-[#f6f3eb] p-2 transition-all cursor-pointer active:translate-x-1 active:translate-y-1" data-icon="bolt">bolt</span>
+<span class="material-symbols-outlined text-[#00734e] hover:bg-[#f6f3eb] p-2 transition-all cursor-pointer active:translate-x-1 active:translate-y-1" data-icon="payments">payments</span>
+<span class="material-symbols-outlined text-[#00734e] hover:bg-[#f6f3eb] p-2 transition-all cursor-pointer active:translate-x-1 active:translate-y-1" data-icon="military_tech">military_tech</span>
+</div>
+<div class="w-10 h-10 bg-surface-container border-2 border-outline">
+<img alt="Character Avatar" class="w-full h-full object-cover" data-alt="pixel art face of a hero with a small scar and bright green eyes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFYhHD6pcYvLgz49USnyBkcLYynxlR6EMm7oTAn4IQU3tGbkPdzhQp5QSQmFvOxq1cL4MaVg84yTFExcU2N1uxs2dq-yz4Ik-xYDGvyiMmocn5TpsjUOF8onmqztCbQUryO6X5X8DtZQj2HTlqP55cqmLdl-fuX1N9o1Qi9oACGoBWc6oLzsj-rREaN_Q4YttvzDm2CIrrZibeiy0jTPpBltXLKyF7ryS82oL2u9QND0RLcNy4ORxkxPmiJwgY6kIwE4r9CXvBjjyU"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8 bg-surface">
+<!-- Character Status Bar (Hero Section) -->
+<section class="bg-surface-container p-6 border-b-4 border-outline-variant flex flex-col lg:flex-row items-center gap-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.05)]">
+<div class="relative">
+<div class="w-32 h-32 bg-surface-container-lowest border-4 border-primary p-1">
+<img alt="Character Sprite" class="w-full h-full object-contain" data-alt="full body pixel art of a knight in golden armor standing in a triumphant pose" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANkJ7bCvvnlUrHV0RkkS4X2-FcOzSPkgI-4lYh22qYIXYsiBpFTlfF3BZKvPKADXamLnLq2-mkssBLdqYqh6KlDisBC9a9hVbHSVdK8MvSmv2Dfw-vaZsrEAwmJfuWAhtFB8Qe8VUB8IrOV__zKXcwt5ctQ57Ez4GFIhWextsEh5iDUXkgd5D0yszKNpCykK_cuvJwirZWr0NZinMSBbgj2JaFmb-V-rTkO8URaA8koX6L-xJfa0TOjNe7NgomlY0dr9tt-B67IZ22"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-secondary text-white font-pixel text-[10px] px-2 py-1 shadow-[2px_2px_0px_0px_black]">
+                            LV 15
+                        </div>
+</div>
+<div class="flex-1 w-full space-y-4">
+<div class="flex justify-between items-end">
+<span class="font-pixel text-[12px] text-error uppercase">Health Points</span>
+<span class="font-pixel text-[10px] text-on-surface-variant">45 / 50</span>
+</div>
+<div class="h-6 bg-surface-container-highest border-2 border-outline-variant p-1">
+<div class="h-full bg-error flex">
+<div class="w-[90%] h-full bg-error-container opacity-50"></div>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-pixel text-[12px] text-tertiary uppercase">Experience</span>
+<span class="font-pixel text-[10px] text-on-surface-variant">1,240 / 2,000</span>
+</div>
+<div class="h-6 bg-surface-container-highest border-2 border-outline-variant p-1 flex gap-1">
+<div class="w-[10%] h-full bg-tertiary"></div>
+<div class="w-[10%] h-full bg-tertiary"></div>
+<div class="w-[10%] h-full bg-tertiary"></div>
+<div class="w-[10%] h-full bg-tertiary"></div>
+<div class="w-[10%] h-full bg-tertiary"></div>
+<div class="w-[10%] h-full bg-surface-container-low opacity-30"></div>
+<div class="w-[10%] h-full bg-surface-container-low opacity-30"></div>
+<div class="w-[10%] h-full bg-surface-container-low opacity-30"></div>
+<div class="w-[10%] h-full bg-surface-container-low opacity-30"></div>
+<div class="w-[10%] h-full bg-surface-container-low opacity-30"></div>
+</div>
+</div>
+<div class="flex flex-row lg:flex-col gap-4">
+<div class="bg-surface-container-high p-4 border-2 border-outline-variant text-center min-w-[120px]">
+<p class="font-pixel text-[10px] text-secondary">GOLD</p>
+<p class="font-headline font-black text-2xl">450</p>
+</div>
+<div class="bg-surface-container-high p-4 border-2 border-outline-variant text-center min-w-[120px]">
+<p class="font-pixel text-[10px] text-primary">STREAK</p>
+<p class="font-headline font-black text-2xl">12d</p>
+</div>
+</div>
+</section>
+<!-- Task Board (The 4 Columns) -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-start">
+<!-- Column 1: Habits -->
+<div class="space-y-4">
+<header class="flex items-center justify-between px-2">
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-tighter text-on-surface">Habits</h2>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="add_box">add_box</span>
+</header>
+<div class="space-y-3">
+<!-- Habit Card -->
+<div class="bg-surface-container-low p-4 flex items-center justify-between gap-4 border-b-4 border-outline-variant group hover:bg-surface-container-high transition-colors">
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Drink Water</h4>
+<p class="text-[10px] font-pixel text-on-surface-variant mt-1">Loot: +1 XP / +1 GP</p>
+</div>
+<div class="flex flex-col gap-1">
+<button class="bg-primary-container p-1 hover:bg-primary transition-colors text-on-primary-container hover:text-on-primary active:translate-y-1">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+<button class="bg-error-container p-1 hover:bg-error transition-colors text-on-error-container hover:text-on-error active:translate-y-1">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+</div>
+</div>
+<!-- Habit Card -->
+<div class="bg-surface-container-low p-4 flex items-center justify-between gap-4 border-b-4 border-outline-variant group hover:bg-surface-container-high">
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Avoid Junk Food</h4>
+<p class="text-[10px] font-pixel text-on-surface-variant mt-1">Loot: +2 XP</p>
+</div>
+<div class="flex flex-col gap-1">
+<button class="bg-primary-container p-1 hover:bg-primary transition-colors active:translate-y-1">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+<button class="bg-error-container p-1 hover:bg-error transition-colors active:translate-y-1">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2: Dailies -->
+<div class="space-y-4">
+<header class="flex items-center justify-between px-2">
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-tighter text-on-surface">Dailies</h2>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="history">history</span>
+</header>
+<div class="space-y-3">
+<!-- Daily Item -->
+<div class="bg-surface-container-low p-4 flex items-start gap-3 border-b-4 border-outline-variant hover:bg-surface-container-high">
+<div class="w-6 h-6 border-2 border-outline bg-surface flex items-center justify-center cursor-pointer active:scale-90">
+<span class="material-symbols-outlined text-sm text-primary hidden" data-icon="check">check</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Exercise 30m</h4>
+<p class="text-[10px] font-pixel text-tertiary mt-1">Streak: 3/7 days</p>
+</div>
+</div>
+<!-- Daily Item (Done) -->
+<div class="bg-surface-dim p-4 flex items-start gap-3 border-b-4 border-outline-variant opacity-60">
+<div class="w-6 h-6 border-2 border-primary bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-primary-container" data-icon="check" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm line-through">Meditate 10m</h4>
+<p class="text-[10px] font-pixel text-on-surface-variant mt-1">Daily Quest Complete!</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 3: To-Dos -->
+<div class="space-y-4">
+<header class="flex items-center justify-between px-2">
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-tighter text-on-surface">To-Dos</h2>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="filter_list">filter_list</span>
+</header>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest border-2 border-outline-variant p-2">
+<input class="w-full bg-transparent border-none focus:ring-0 font-headline text-sm italic" placeholder="Add a new scroll..." type="text"/>
+</div>
+<!-- To-Do Item -->
+<div class="bg-surface-container-low p-4 border-b-4 border-outline-variant hover:bg-surface-container-high relative overflow-hidden group">
+<div class="absolute left-0 top-0 h-full w-1 bg-secondary-container"></div>
+<div class="flex items-start gap-3">
+<div class="w-6 h-6 border-2 border-outline bg-surface"></div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Read 10 pages</h4>
+<div class="flex gap-2 mt-2">
+<span class="text-[8px] font-pixel bg-tertiary-container px-2 py-0.5 text-on-tertiary-container">EASY</span>
+<span class="text-[8px] font-pixel bg-surface-container-highest px-2 py-0.5 text-on-surface-variant">LORE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- To-Do Item -->
+<div class="bg-surface-container-low p-4 border-b-4 border-outline-variant hover:bg-surface-container-high relative overflow-hidden group">
+<div class="absolute left-0 top-0 h-full w-1 bg-error-container"></div>
+<div class="flex items-start gap-3">
+<div class="w-6 h-6 border-2 border-outline bg-surface"></div>
+<div class="flex-1">
+<h4 class="font-headline font-bold text-sm">Write dev blog post</h4>
+<div class="flex gap-2 mt-2">
+<span class="text-[8px] font-pixel bg-error-container px-2 py-0.5 text-white">HARD</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 4: Rewards -->
+<div class="space-y-4">
+<header class="flex items-center justify-between px-2">
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-tighter text-on-surface">Rewards</h2>
+<div class="flex items-center gap-1 font-pixel text-[10px] text-secondary">
+<span class="material-symbols-outlined text-xs" data-icon="database">database</span>
+                                450 GP
+                            </div>
+</header>
+<div class="grid grid-cols-2 gap-3">
+<!-- Reward Item -->
+<div class="bg-surface-container p-2 border-b-4 border-outline-variant hover:bg-surface-container-high group cursor-pointer text-center">
+<div class="aspect-square bg-surface-container-lowest border-2 border-outline-variant mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-secondary" data-icon="videogame_asset">videogame_asset</span>
+</div>
+<h4 class="font-headline font-bold text-[10px] uppercase">1hr Gaming</h4>
+<p class="font-pixel text-[8px] text-secondary-dim mt-1">100 GP</p>
+</div>
+<!-- Reward Item -->
+<div class="bg-surface-container p-2 border-b-4 border-outline-variant hover:bg-surface-container-high group cursor-pointer text-center">
+<div class="aspect-square bg-surface-container-lowest border-2 border-outline-variant mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-secondary" data-icon="icecream">icecream</span>
+</div>
+<h4 class="font-headline font-bold text-[10px] uppercase">Sweet Treat</h4>
+<p class="font-pixel text-[8px] text-secondary-dim mt-1">50 GP</p>
+</div>
+<!-- Reward Item -->
+<div class="bg-surface-container p-2 border-b-4 border-outline-variant hover:bg-surface-container-high group cursor-pointer text-center">
+<div class="aspect-square bg-surface-container-lowest border-2 border-outline-variant mb-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-secondary" data-icon="shield">shield</span>
+</div>
+<h4 class="font-headline font-bold text-[10px] uppercase">Steel Buckler</h4>
+<p class="font-pixel text-[8px] text-secondary-dim mt-1">1000 GP</p>
+</div>
+<!-- Custom Reward -->
+<div class="bg-surface-container-low border-2 border-dashed border-outline-variant p-2 flex flex-col items-center justify-center gap-2 group cursor-pointer hover:border-primary">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary" data-icon="add_circle">add_circle</span>
+<span class="font-headline font-bold text-[10px] uppercase text-outline-variant group-hover:text-primary">Add Loot</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Inventory / Equipment Footer -->
+<section class="bg-surface-container-high p-6 border-4 border-[#bbb9b3]">
+<h3 class="font-headline font-black uppercase text-sm mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                        Inventory Slots
+                    </h3>
+<div class="flex flex-wrap gap-4">
+<div class="w-16 h-16 bg-surface-container-lowest border-4 border-secondary flex items-center justify-center relative">
+<span class="material-symbols-outlined text-secondary" data-icon="sword" style="font-variation-settings: 'FILL' 1;">swords</span>
+<div class="absolute top-0 right-0 bg-primary text-white font-pixel text-[8px] px-1">+2</div>
+</div>
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant opacity-30" data-icon="shield">shield</span>
+</div>
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant opacity-30" data-icon="cloak">hide</span>
+</div>
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant opacity-30" data-icon="helmet">skull</span>
+</div>
+<!-- Empty Slots -->
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-outline-variant opacity-20"></div>
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-outline-variant opacity-20"></div>
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-outline-variant opacity-20"></div>
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-outline-variant opacity-20"></div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Floating Action Button (Contextual for Desktop) -->
+<button class="fixed bottom-8 right-8 bg-primary text-white w-16 h-16 shadow-[4px_4px_0px_0px_#006544] flex items-center justify-center hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2 group transition-all">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform" data-icon="add">add</span>
+</button>
+</body></html>

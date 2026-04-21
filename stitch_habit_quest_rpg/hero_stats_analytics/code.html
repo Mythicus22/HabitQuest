@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pixel Quest - Stat Sheet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600;700&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#fb5151",
+                        "inverse-surface": "#0e0e0b",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#383833",
+                        "inverse-primary": "#69f6b8",
+                        "outline": "#82807b",
+                        "on-tertiary-fixed": "#001a29",
+                        "surface-container-low": "#fcf9f1",
+                        "tertiary-dim": "#005e88",
+                        "surface-tint": "#00734e",
+                        "primary-dim": "#006544",
+                        "surface-container-highest": "#ebe8df",
+                        "surface-container-high": "#f0eee5",
+                        "surface-bright": "#fdffda",
+                        "tertiary-fixed-dim": "#25adf1",
+                        "on-error": "#ffffff",
+                        "on-background": "#383833",
+                        "on-primary-container": "#005a3c",
+                        "error-dim": "#9f0519",
+                        "inverse-on-surface": "#9f9d97",
+                        "tertiary-container": "#40bbff",
+                        "secondary-fixed": "#ffca51",
+                        "tertiary-fixed": "#40bbff",
+                        "on-tertiary-container": "#00344d",
+                        "primary-fixed-dim": "#58e7ab",
+                        "error": "#c0262d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#65645f",
+                        "on-primary-fixed": "#00452d",
+                        "outline-variant": "#bbb9b3",
+                        "surface": "#fdffda",
+                        "on-primary-fixed-variant": "#006544",
+                        "surface-variant": "#ebe8df",
+                        "on-tertiary-fixed-variant": "#003d5a",
+                        "primary-container": "#69f6b8",
+                        "secondary-container": "#ffca51",
+                        "surface-dim": "#e5e2d9",
+                        "tertiary": "#006b99",
+                        "secondary-dim": "#715300",
+                        "secondary": "#815f00",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#f6ba1e",
+                        "on-secondary-fixed-variant": "#684c00",
+                        "on-secondary-container": "#5c4300",
+                        "on-error-container": "#570008",
+                        "primary": "#00734e",
+                        "surface-container": "#f6f3eb",
+                        "background": "#fdffda",
+                        "on-secondary-fixed": "#443100",
+                        "primary-fixed": "#69f6b8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"],
+                        "pixel": ["'Press Start 2P'"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pixel-border {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
+        }
+        .pixel-btn-shadow {
+            box-shadow: 4px 4px 0px 0px #006544;
+        }
+        .pixel-grid-tile {
+            width: 14px;
+            height: 14px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-x-hidden">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-full w-64 bg-[#f6f3eb] dark:bg-stone-800 border-r-4 border-[#bbb9b3] dark:border-stone-700 p-4 space-y-4">
+<div class="flex flex-col items-center py-6 mb-4">
+<div class="w-24 h-24 bg-surface-container-highest border-4 border-outline p-1 mb-3">
+<img alt="Hero Portrait" class="w-full h-full object-cover" data-alt="Stylized 16-bit pixel art portrait of a fantasy knight character with emerald green armor and a stoic expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1lnzyOnblzE9kWpFDjEnF5gr6OROfO4jhH19Ky6D1Mn4gHQ7gDvYg-8HHSyDkkU43E_4nptoDH_Zqq137XIC9hWbvEBxHf8esdhsoKY2H47Mcmsxl6WPnBEymUZkCM9RiM_WesDqmlUERDtGGVM8kbLRey0RxzMJn4N_X68EC8TmF2n51Jlyd6ydb1ZCvjAyDmgqUTMqfuqrD8aBBHnJ5aSv_NWpsSyK6IPG2xswMLJO_E8qk035XoSlPY5gMf5fJEoNZRUeMsd7e"/>
+</div>
+<h2 class="font-headline font-bold text-sm tracking-widest uppercase text-on-surface">Level 15 Paladin</h2>
+<p class="font-pixel text-[8px] mt-1 text-primary">The Quest Log</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 font-headline uppercase text-sm tracking-widest text-stone-700 dark:text-stone-300 hover:translate-x-1 hover:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Tavern</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 font-headline uppercase text-sm tracking-widest text-stone-700 dark:text-stone-300 hover:translate-x-1 hover:translate-y-1 transition-all" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span>Market</span>
+</a>
+<!-- Active Tab: Stats -->
+<a class="flex items-center gap-3 px-4 py-3 font-headline uppercase text-sm tracking-widest bg-[#00734e] text-white shadow-[4px_4px_0px_0px_#006544]" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Stats</span>
+</a>
+</nav>
+<button class="w-full bg-secondary-container text-on-secondary-container font-headline font-bold uppercase py-3 border-b-4 border-r-4 border-secondary-dim active:translate-x-1 active:translate-y-1 transition-all">
+                New Quest
+            </button>
+<div class="pt-4 border-t-2 border-outline-variant space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 font-headline uppercase text-xs tracking-widest text-stone-700 dark:text-stone-300 hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 font-headline uppercase text-xs tracking-widest text-error hover:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- TopAppBar Component -->
+<header class="sticky top-0 z-10 flex justify-between items-center w-full px-6 py-4 bg-[#fdffda] dark:bg-stone-900 border-b-4 border-[#bbb9b3] dark:border-stone-700 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+<div class="flex items-center gap-4">
+<h1 class="text-2xl font-black text-[#00734e] dark:text-emerald-500 uppercase font-headline tracking-tight">Pixel Quest</h1>
+<div class="hidden lg:flex gap-6 ml-8">
+<span class="font-headline font-bold text-[#00734e] border-b-4 border-[#00734e]">Analytics</span>
+<span class="font-headline font-bold text-stone-600 dark:text-stone-400">Inventory</span>
+<span class="font-headline font-bold text-stone-600 dark:text-stone-400">Map</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-[#00734e] p-2 hover:bg-[#f6f3eb] cursor-pointer">favorite</span>
+<span class="material-symbols-outlined text-[#00734e] p-2 hover:bg-[#f6f3eb] cursor-pointer">bolt</span>
+<span class="material-symbols-outlined text-[#00734e] p-2 hover:bg-[#f6f3eb] cursor-pointer">payments</span>
+<span class="material-symbols-outlined text-[#00734e] p-2 hover:bg-[#f6f3eb] cursor-pointer">military_tech</span>
+</div>
+<div class="w-10 h-10 border-2 border-[#00734e] bg-surface-container">
+<img alt="Character Avatar" class="w-full h-full object-cover" data-alt="Small pixel art profile icon of a knight with green plumes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLYiRt582tzrA9Wue1e-_P93rNeHETt4GdNIpkz4T8OOQ9ui3ZwUyHKDYJAoSErXyV-68QnmYr46QNkSmrNPafJUo-Tgqn1czsZ76H670nf-eXYyGyeEOntUIsWEayIic3NMVdSd2BWo0y0IfT-LAR2KmFmNHc92RaE4nhuyPmHl5FR1MDFfkVs7zn2mpgfAlGawDHcr2RcLZqREagwxDOYm1ufCpEVlUjggMh-08rsfR1NW5gf3Du-Nk2DtnG9C789ZIZDhJ3jB1X"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Stat Sheet Header -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Character Spotlight -->
+<div class="lg:col-span-4 bg-surface-container border-4 border-outline-variant p-6 flex flex-col items-center">
+<div class="relative w-full aspect-square bg-surface-container-high border-4 border-outline-variant mb-6 flex items-center justify-center overflow-hidden">
+<!-- Background pattern -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#00734e 2px, transparent 2px); background-size: 16px 16px;"></div>
+<img alt="Pixel Hero" class="z-10 w-64 h-64 object-contain" data-alt="Full body 16-bit pixel art of a fantasy paladin in green and gold plate armor holding a glowing crystal mace, standing in a triumphant pose" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7RLb1c_syVSp8CKHZwXBfiA64FPu11ndohRGHdVnoUc2AoUli-CZo__SkZQrSESZ88EW0y6jAGZS_kzg4XWew6V1rAbdZmlPmrW77z1w3YT0ziA-lTTNVb6QQpOA-fte44QgEScNoeDITahJbnU2_1BAWXff3G75jDN30whzLFAS6taAQdIjZDKdQ2QFtsCUVHsQS1FDajJVCk7Rim-17umaQuR4g7DMiKx6ux-NEJpPrEvQpdkdVFsOmT8OLQrXqDSTM-HqC8vNl"/>
+</div>
+<div class="w-full space-y-4">
+<div class="flex justify-between items-end">
+<span class="font-pixel text-[10px] text-on-surface-variant">HP 450/450</span>
+<span class="font-pixel text-[10px] text-primary">LVL 15</span>
+</div>
+<div class="w-full h-4 bg-surface-container-highest border-2 border-outline">
+<div class="h-full bg-error" style="width: 100%"></div>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-pixel text-[10px] text-on-surface-variant">XP 12,450 / 15,000</span>
+</div>
+<div class="w-full h-4 bg-surface-container-highest border-2 border-outline flex">
+<div class="h-full bg-primary" style="width: 83%"></div>
+</div>
+</div>
+</div>
+<!-- Attribute Growth & High Level Stats -->
+<div class="lg:col-span-8 space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Attribute: Strength -->
+<div class="bg-surface-container-high p-4 border-r-4 border-b-4 border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error">fitness_center</span>
+<h3 class="font-headline font-bold uppercase tracking-widest text-sm">Strength</h3>
+</div>
+<span class="font-pixel text-xs">42</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">Gained from 'Physical' habit category.</p>
+<div class="flex gap-1 h-2">
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Attribute: Intelligence -->
+<div class="bg-surface-container-high p-4 border-r-4 border-b-4 border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container">psychology</span>
+<h3 class="font-headline font-bold uppercase tracking-widest text-sm">Intelligence</h3>
+</div>
+<span class="font-pixel text-xs">38</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">Gained from 'Deep Work' category.</p>
+<div class="flex gap-1 h-2">
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Attribute: Vitality -->
+<div class="bg-surface-container-high p-4 border-r-4 border-b-4 border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">favorite</span>
+<h3 class="font-headline font-bold uppercase tracking-widest text-sm">Vitality</h3>
+</div>
+<span class="font-pixel text-xs">55</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">Gained from 'Health' category.</p>
+<div class="flex gap-1 h-2">
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Attribute: Luck -->
+<div class="bg-surface-container-high p-4 border-r-4 border-b-4 border-outline-variant">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">stars</span>
+<h3 class="font-headline font-bold uppercase tracking-widest text-sm">Luck</h3>
+</div>
+<span class="font-pixel text-xs">12</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-3">Gained from 'Daily Login' &amp; streaks.</p>
+<div class="flex gap-1 h-2">
+<div class="flex-1 bg-tertiary"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+<!-- Habit Consistency Grid -->
+<div class="bg-surface-container p-6 border-4 border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-bold uppercase tracking-widest">Habit Consistency (Last 30 Days)</h3>
+<div class="flex items-center gap-4 text-[10px] font-pixel">
+<div class="flex items-center gap-1"><span class="w-3 h-3 bg-surface-container-highest"></span> Miss</div>
+<div class="flex items-center gap-1"><span class="w-3 h-3 bg-primary opacity-50"></span> Partial</div>
+<div class="flex items-center gap-1"><span class="w-3 h-3 bg-primary"></span> Full</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<!-- Generated Grid Tiles -->
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-surface-container-highest"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary opacity-50"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-surface-container-highest"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary opacity-50"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary opacity-50"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary opacity-50"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+<div class="pixel-grid-tile bg-primary"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quest History & Activity Log -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-4">
+<h3 class="font-headline font-black uppercase text-xl tracking-tight text-on-surface">Quest History</h3>
+<div class="space-y-4">
+<!-- Completed Quest 1 -->
+<div class="bg-surface-container-high p-4 flex items-center justify-between border-l-8 border-primary shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-highest p-2">
+<span class="material-symbols-outlined text-on-surface-variant">check_circle</span>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase text-sm">Morning Meditation</h4>
+<p class="text-xs text-on-surface-variant">Completed 2 hours ago • Daily Chain: 14</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-pixel text-[10px] text-primary">+50 XP</span>
+<div class="text-[8px] font-pixel text-secondary">+1 INT</div>
+</div>
+</div>
+<!-- Completed Quest 2 -->
+<div class="bg-surface-container-high p-4 flex items-center justify-between border-l-8 border-primary shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-highest p-2">
+<span class="material-symbols-outlined text-on-surface-variant">check_circle</span>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase text-sm">5KM Wilderness Trek</h4>
+<p class="text-xs text-on-surface-variant">Completed Yesterday • Main Quest</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-pixel text-[10px] text-primary">+200 XP</span>
+<div class="text-[8px] font-pixel text-secondary">+3 STR</div>
+</div>
+</div>
+<!-- Completed Quest 3 -->
+<div class="bg-surface-container-high p-4 flex items-center justify-between border-l-8 border-primary shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-highest p-2">
+<span class="material-symbols-outlined text-on-surface-variant">check_circle</span>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase text-sm">Clean the Sanctuary</h4>
+<p class="text-xs text-on-surface-variant">Completed 2 days ago • Side Quest</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-pixel text-[10px] text-primary">+75 XP</span>
+<div class="text-[8px] font-pixel text-secondary">+1 VIT</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Achievements/Loot -->
+<div class="bg-[#f6f3eb] p-6 border-4 border-outline-variant">
+<h3 class="font-headline font-bold uppercase tracking-widest mb-6">Recent Loot</h3>
+<div class="grid grid-cols-3 gap-3">
+<div class="aspect-square bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center group relative cursor-help">
+<span class="material-symbols-outlined text-secondary text-3xl">auto_fix_normal</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-primary text-[8px] font-pixel p-2 opacity-0 group-hover:opacity-100 whitespace-nowrap z-20">
+                                    Magic Wand of Focus
+                                </div>
+</div>
+<div class="aspect-square bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center group relative cursor-help">
+<span class="material-symbols-outlined text-primary text-3xl">shield</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-primary text-[8px] font-pixel p-2 opacity-0 group-hover:opacity-100 whitespace-nowrap z-20">
+                                    Iron Will Shield
+                                </div>
+</div>
+<div class="aspect-square bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center group relative cursor-help">
+<span class="material-symbols-outlined text-tertiary text-3xl">menu_book</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-primary text-[8px] font-pixel p-2 opacity-0 group-hover:opacity-100 whitespace-nowrap z-20">
+                                    Tome of Knowledge
+                                </div>
+</div>
+<div class="aspect-square bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center group relative cursor-help">
+<span class="material-symbols-outlined text-error text-3xl">skull</span>
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-inverse-surface text-on-primary text-[8px] font-pixel p-2 opacity-0 group-hover:opacity-100 whitespace-nowrap z-20">
+                                    Dragon Slayer Badge
+                                </div>
+</div>
+<div class="aspect-square bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center opacity-30">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<div class="aspect-square bg-surface-container-highest border-2 border-outline-variant flex items-center justify-center opacity-30">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t-2 border-outline-variant">
+<h4 class="font-headline font-bold uppercase text-xs mb-4">World Completion</h4>
+<div class="w-full h-3 bg-surface-container-highest border-2 border-outline mb-2">
+<div class="h-full bg-secondary" style="width: 34%"></div>
+</div>
+<p class="font-pixel text-[8px] text-on-surface-variant">Region: The Whispering Woods (34%)</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

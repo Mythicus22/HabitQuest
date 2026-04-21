@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pixel Quest - The Bazaar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Public+Sans:wght@300..700&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#443100",
+                      "surface-dim": "#e5e2d9",
+                      "primary-fixed": "#69f6b8",
+                      "surface-container-highest": "#ebe8df",
+                      "tertiary-dim": "#005e88",
+                      "primary-dim": "#006544",
+                      "error-dim": "#9f0519",
+                      "primary": "#00734e",
+                      "surface-container-high": "#f0eee5",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#f6f3eb",
+                      "tertiary-fixed-dim": "#25adf1",
+                      "secondary-fixed-dim": "#f6ba1e",
+                      "primary-fixed-dim": "#58e7ab",
+                      "surface-variant": "#ebe8df",
+                      "primary-container": "#69f6b8",
+                      "on-tertiary-fixed": "#001a29",
+                      "on-tertiary-container": "#00344d",
+                      "inverse-on-surface": "#9f9d97",
+                      "error": "#c0262d",
+                      "outline-variant": "#bbb9b3",
+                      "on-error-container": "#570008",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#00734e",
+                      "surface-container-low": "#fcf9f1",
+                      "secondary-dim": "#715300",
+                      "on-surface": "#383833",
+                      "background": "#fdffda",
+                      "inverse-surface": "#0e0e0b",
+                      "secondary-container": "#ffca51",
+                      "on-background": "#383833",
+                      "on-tertiary-fixed-variant": "#003d5a",
+                      "on-surface-variant": "#65645f",
+                      "error-container": "#fb5151",
+                      "tertiary-fixed": "#40bbff",
+                      "on-primary-fixed": "#00452d",
+                      "tertiary": "#006b99",
+                      "inverse-primary": "#69f6b8",
+                      "surface": "#fdffda",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed": "#ffca51",
+                      "outline": "#82807b",
+                      "on-primary-container": "#005a3c",
+                      "on-secondary-container": "#5c4300",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#684c00",
+                      "on-primary-fixed-variant": "#006544",
+                      "secondary": "#815f00",
+                      "tertiary-container": "#40bbff",
+                      "surface-bright": "#fdffda",
+                      "on-tertiary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Space Grotesk"],
+                      "body": ["Public Sans"],
+                      "label": ["Public Sans"],
+                      "pixel": ["'Press Start 2P'"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pixel-border-outer {
+            box-shadow: 
+                0 -4px 0 0 #383833,
+                0 4px 0 0 #383833,
+                -4px 0 0 0 #383833,
+                4px 0 0 0 #383833;
+        }
+        .pixel-border-inset {
+            box-shadow: 
+                inset 0 -4px 0 0 rgba(0,0,0,0.1),
+                inset 0 4px 0 0 rgba(255,255,255,0.2);
+        }
+        .shelf-gradient {
+            background: linear-gradient(180deg, #f0eee5 0%, #ebe8df 100%);
+        }
+      </style>
+</head>
+<body class="bg-background font-body text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- SIDE NAV BAR (Rail Shell) -->
+<aside class="flex flex-col fixed left-0 top-0 h-full z-40 h-full w-64 rounded-none border-r-0 bg-[#f6f3eb] dark:bg-stone-900 shadow-[4px_0px_0px_0px_rgba(0,0,0,0.1)]">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-secondary-container flex items-center justify-center pixel-border-outer">
+<span class="material-symbols-outlined text-on-secondary-container">shield</span>
+</div>
+<div>
+<p class="font-pixel text-[10px] text-primary">Level 42</p>
+<h1 class="text-2xl font-black text-emerald-700 dark:text-emerald-400 font-headline tracking-tight uppercase">Paladin</h1>
+</div>
+</div>
+<nav class="flex-1 mt-8 space-y-2 px-4">
+<!-- Quest Log -->
+<a class="flex items-center gap-4 p-4 text-stone-600 dark:text-stone-400 hover:bg-[#f0eee5] dark:hover:bg-stone-800 rounded-none hover:translate-x-1 hover:translate-y-1 transition-transform duration-75 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">assignment</span>
+<span class="font-headline font-bold tracking-tight uppercase">Quest Log</span>
+</a>
+<!-- Hero Stats -->
+<a class="flex items-center gap-4 p-4 text-stone-600 dark:text-stone-400 hover:bg-[#f0eee5] dark:hover:bg-stone-800 rounded-none hover:translate-x-1 hover:translate-y-1 transition-transform duration-75 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">account_circle</span>
+<span class="font-headline font-bold tracking-tight uppercase">Hero Stats</span>
+</a>
+<!-- Hall of Fame -->
+<a class="flex items-center gap-4 p-4 text-stone-600 dark:text-stone-400 hover:bg-[#f0eee5] dark:hover:bg-stone-800 rounded-none hover:translate-x-1 hover:translate-y-1 transition-transform duration-75 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">leaderboard</span>
+<span class="font-headline font-bold tracking-tight uppercase">Hall of Fame</span>
+</a>
+<!-- The Forge -->
+<a class="flex items-center gap-4 p-4 text-stone-600 dark:text-stone-400 hover:bg-[#f0eee5] dark:hover:bg-stone-800 rounded-none hover:translate-x-1 hover:translate-y-1 transition-transform duration-75 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">build</span>
+<span class="font-headline font-bold tracking-tight uppercase">The Forge</span>
+</a>
+<!-- Bazaar (ACTIVE) -->
+<a class="flex items-center gap-4 p-4 bg-[#10B981] text-white rounded-none translate-x-1 translate-y-1 shadow-[4px_4px_0px_0px_rgba(0,101,68,1)] transition-transform duration-75" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-headline font-bold tracking-tight uppercase">Bazaar</span>
+</a>
+</nav>
+<div class="mt-auto p-4 border-t-4 border-surface-container-high">
+<button class="w-full py-4 bg-primary text-white font-pixel text-xs translate-x-0 translate-y-0 active:translate-x-1 active:translate-y-1 shadow-[4px_4px_0px_0px_rgba(0,101,68,1)] transition-all mb-4">
+                New Quest
+            </button>
+<a class="flex items-center gap-4 p-4 text-stone-600 dark:text-stone-400 hover:bg-[#f0eee5] dark:hover:bg-stone-800 rounded-none hover:translate-x-1 hover:translate-y-1 transition-transform duration-75" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-headline font-bold tracking-tight uppercase">Settings</span>
+</a>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<main class="ml-64 min-h-screen">
+<!-- TOP APP BAR -->
+<header class="flex justify-between items-center w-full px-8 h-20 bg-[#fdffda] dark:bg-stone-950 border-b-4 border-emerald-900/10 sticky top-0 z-30">
+<div class="flex items-center gap-8">
+<span class="text-3xl font-black text-emerald-800 dark:text-emerald-400 italic font-headline">Pixel Quest</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-stone-500 hover:text-emerald-500 font-headline text-lg font-bold" href="#">Inventory</a>
+<a class="text-stone-500 hover:text-emerald-500 font-headline text-lg font-bold" href="#">Guilds</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 bg-surface-container px-4 py-2 pixel-border-outer">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-pixel text-sm text-secondary">2,450 GP</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80">favorite</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-80">flash_on</span>
+<div class="w-10 h-10 bg-surface-container-high border-2 border-outline-variant overflow-hidden">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="A small pixel art portrait of a heroic paladin character with a silver helmet and determined eyes on a simple background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzM5WyWjzT5_BYgXR9blt0gIij5XTSUUaX6jBipknPwdgx30C0TSNZI700UV4wYpXsLlDmpKUR9XekKzEy41rGoSoIdr9jobnHLStRoz1uprmQZFxMpOufBwIO6RrSNiwuWdOB9B2c9o9bOv4G2ghd3080P_1V87erNqFdzVjFOxLZPjgunNqZG5j9YYU31_ok9XFkiY9zIx82za116mGF9iSZt2AHNInf7dqdthC-tUjC3oGlRuUXNWOF9CD5K8s0mvWwFHh9BHfh"/>
+</div>
+</div>
+</div>
+</header>
+<!-- BAZAAR CONTENT -->
+<div class="p-8 max-w-6xl mx-auto">
+<!-- SHOPKEEPER NPC DIALOG -->
+<section class="mb-12 flex items-start gap-6 bg-surface-container p-6 pixel-border-outer relative">
+<div class="shrink-0 w-24 h-24 bg-surface-container-high border-4 border-emerald-900/20 overflow-hidden">
+<img alt="Shopkeeper" class="w-full h-full" data-alt="A friendly pixel art merchant character with a purple turban, a thick beard, and a jovial expression, sitting behind a small counter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQNX5aVEP58LAKcKnWI_jH1Eca-7A6Rscvi_su2oD4wRJPmz207ANitI2QgeMwLJIEmBsksxEVobQ9AgSmXYGRS8cF0aPKCpmkIr3dkklR4VynTsE7GOdSR_cmNLLqFjflRmi1nxj9gk92c4VJ1ZoIhEB-27RpbvrkJy3cot-Q7teEzLVbzfhBd5HW_aNChQW8_lQZPHOFjR2aI1rU9xAEi3b0Bp6SLXO2dbo2qKWto_pFod1RnxJBjPk9o6MJ6X98eoGMVl961cV_"/>
+</div>
+<div class="flex-1">
+<h2 class="font-pixel text-xs text-primary mb-2">Barnaby the Merchant</h2>
+<div class="bg-surface-container-lowest p-4 pixel-border-inset relative">
+<p class="font-pixel text-[11px] leading-relaxed text-on-surface">
+                            "Welcome to the Bazaar, Traveler! I've collected these rare artifacts from across the Seven Habits. Whether you need a <span class="text-tertiary">Streak Freeze</span> or just a <span class="text-secondary">Sweet Treat</span>, my prices are fair! What catches your eye today?"
+                        </p>
+<!-- Dialog triangle -->
+<div class="absolute -left-3 top-4 w-0 h-0 border-t-[10px] border-t-transparent border-r-[12px] border-r-surface-container-lowest border-b-[10px] border-b-transparent"></div>
+</div>
+</div>
+<div class="absolute -bottom-3 right-6 bg-primary px-3 py-1 text-white font-pixel text-[8px] animate-pulse">
+                    PRESS [SPACE] TO INTERACT
+                </div>
+</section>
+<!-- WOODEN SHELVING LAYOUT (Grid) -->
+<div class="bg-[#815f00] p-6 shadow-[8px_8px_0px_0px_rgba(68,49,0,1)]">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Item: Streak Freeze -->
+<div class="group bg-surface-container-low p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:bg-white relative">
+<div class="absolute top-2 right-2 bg-error text-white font-pixel text-[8px] px-2 py-1">LIMITED</div>
+<div class="w-16 h-16 bg-surface-container mb-4 flex items-center justify-center pixel-border-outer group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-tertiary" style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+</div>
+<h3 class="font-pixel text-[10px] mb-2 uppercase">Streak Freeze</h3>
+<p class="font-body text-xs text-on-surface-variant mb-6 h-8">Protect your daily streak for 24 hours.</p>
+<button class="w-full py-3 bg-secondary text-white font-pixel text-[10px] hover:translate-x-1 hover:translate-y-1 transition-transform shadow-[4px_4px_0px_0px_rgba(113,83,0,1)] active:shadow-none flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xs">payments</span> 500 GP
+                        </button>
+</div>
+<!-- Item: Avatar Skin -->
+<div class="group bg-surface-container-low p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:bg-white relative">
+<div class="w-16 h-16 bg-surface-container mb-4 flex items-center justify-center pixel-border-outer group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">checkroom</span>
+</div>
+<h3 class="font-pixel text-[10px] mb-2 uppercase">Dragon-Slayer Skin</h3>
+<p class="font-body text-xs text-on-surface-variant mb-6 h-8">A legendary cosmetic set for your paladin.</p>
+<button class="w-full py-3 bg-secondary text-white font-pixel text-[10px] hover:translate-x-1 hover:translate-y-1 transition-transform shadow-[4px_4px_0px_0px_rgba(113,83,0,1)] active:shadow-none flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xs">payments</span> 1200 GP
+                        </button>
+</div>
+<!-- Item: 1hr Video Games -->
+<div class="group bg-surface-container-low p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:bg-white relative">
+<div class="w-16 h-16 bg-surface-container mb-4 flex items-center justify-center pixel-border-outer group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-error" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+</div>
+<h3 class="font-pixel text-[10px] mb-2 uppercase">1hr Video Games</h3>
+<p class="font-body text-xs text-on-surface-variant mb-6 h-8">A custom reward for your hard work.</p>
+<button class="w-full py-3 bg-secondary text-white font-pixel text-[10px] hover:translate-x-1 hover:translate-y-1 transition-transform shadow-[4px_4px_0px_0px_rgba(113,83,0,1)] active:shadow-none flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xs">payments</span> 300 GP
+                        </button>
+</div>
+<!-- Item: Sweet Treat -->
+<div class="group bg-surface-container-low p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:bg-white relative">
+<div class="w-16 h-16 bg-surface-container mb-4 flex items-center justify-center pixel-border-outer group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-secondary-fixed-variant" style="font-variation-settings: 'FILL' 1;">icecream</span>
+</div>
+<h3 class="font-pixel text-[10px] mb-2 uppercase">Sweet Treat</h3>
+<p class="font-body text-xs text-on-surface-variant mb-6 h-8">Redeem for one delicious snack.</p>
+<button class="w-full py-3 bg-secondary text-white font-pixel text-[10px] hover:translate-x-1 hover:translate-y-1 transition-transform shadow-[4px_4px_0px_0px_rgba(113,83,0,1)] active:shadow-none flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xs">payments</span> 150 GP
+                        </button>
+</div>
+<!-- Item: Guild Banner -->
+<div class="group bg-surface-container-low p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:bg-white relative">
+<div class="w-16 h-16 bg-surface-container mb-4 flex items-center justify-center pixel-border-outer group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary-dim" style="font-variation-settings: 'FILL' 1;">flag</span>
+</div>
+<h3 class="font-pixel text-[10px] mb-2 uppercase">Guild Banner</h3>
+<p class="font-body text-xs text-on-surface-variant mb-6 h-8">Boost morale for your entire guild.</p>
+<button class="w-full py-3 bg-secondary text-white font-pixel text-[10px] hover:translate-x-1 hover:translate-y-1 transition-transform shadow-[4px_4px_0px_0px_rgba(113,83,0,1)] active:shadow-none flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xs">payments</span> 850 GP
+                        </button>
+</div>
+<!-- Add New Reward Shell -->
+<div class="group border-4 border-dashed border-outline-variant p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-5xl text-outline-variant group-hover:text-primary mb-4">add_box</span>
+<h3 class="font-pixel text-[10px] uppercase text-on-surface-variant group-hover:text-primary">Create Reward</h3>
+</div>
+</div>
+</div>
+<!-- ASYMMETRIC LOG ENTRIES -->
+<div class="mt-16 grid grid-cols-12 gap-6">
+<!-- Recent Loot History -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container p-6 pixel-border-outer">
+<h3 class="font-pixel text-[10px] mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span> RECENT PURCHASES
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-surface-container-high">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span class="font-body font-bold text-sm">Large Coffee Reward</span>
+</div>
+<span class="font-pixel text-[8px] text-on-surface-variant">2 HOURS AGO</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-high opacity-70">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span class="font-body font-bold text-sm">Extra Gym XP Scroll</span>
+</div>
+<span class="font-pixel text-[8px] text-on-surface-variant">YESTERDAY</span>
+</div>
+</div>
+</div>
+<!-- Gold Multiplier Stats -->
+<div class="col-span-12 lg:col-span-5 bg-tertiary-container text-on-tertiary-container p-6 shadow-[8px_8px_0px_0px_rgba(0,52,77,1)]">
+<h3 class="font-pixel text-[10px] mb-4">FORTUNE STATS</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-body text-sm font-bold uppercase tracking-wider">Gold Multiplier</span>
+<span class="font-pixel text-xs">x1.4</span>
+</div>
+<!-- Segmented Progress Bar -->
+<div class="h-6 w-full bg-on-tertiary-container/20 p-1 flex gap-1">
+<div class="h-full w-1/6 bg-tertiary"></div>
+<div class="h-full w-1/6 bg-tertiary"></div>
+<div class="h-full w-1/6 bg-tertiary"></div>
+<div class="h-full w-1/6 bg-tertiary"></div>
+<div class="h-full w-1/6 bg-tertiary/30"></div>
+<div class="h-full w-1/6 bg-tertiary/30"></div>
+</div>
+<p class="font-body text-[10px] italic">Complete 2 more daily quests to reach x1.5 multiplier!</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed on Details/Store screens based on mandate, but included if deemed essential for task) -->
+<!-- Not rendering FAB here as per "Task-Focused / Transactional" suppression rule -->
+</body></html>

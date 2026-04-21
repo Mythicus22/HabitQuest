@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Global Hall of Heroes - Pixel Quest</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Public+Sans:wght@300;400;500;600;700&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#fb5151",
+                        "inverse-surface": "#0e0e0b",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#383833",
+                        "inverse-primary": "#69f6b8",
+                        "outline": "#82807b",
+                        "on-tertiary-fixed": "#001a29",
+                        "surface-container-low": "#fcf9f1",
+                        "tertiary-dim": "#005e88",
+                        "surface-tint": "#00734e",
+                        "primary-dim": "#006544",
+                        "surface-container-highest": "#ebe8df",
+                        "surface-container-high": "#f0eee5",
+                        "surface-bright": "#fdffda",
+                        "tertiary-fixed-dim": "#25adf1",
+                        "on-error": "#ffffff",
+                        "on-background": "#383833",
+                        "on-primary-container": "#005a3c",
+                        "error-dim": "#9f0519",
+                        "inverse-on-surface": "#9f9d97",
+                        "tertiary-container": "#40bbff",
+                        "secondary-fixed": "#ffca51",
+                        "tertiary-fixed": "#40bbff",
+                        "on-tertiary-container": "#00344d",
+                        "primary-fixed-dim": "#58e7ab",
+                        "error": "#c0262d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#65645f",
+                        "on-primary-fixed": "#00452d",
+                        "outline-variant": "#bbb9b3",
+                        "surface": "#fdffda",
+                        "on-primary-fixed-variant": "#006544",
+                        "surface-variant": "#ebe8df",
+                        "on-tertiary-fixed-variant": "#003d5a",
+                        "primary-container": "#69f6b8",
+                        "secondary-container": "#ffca51",
+                        "surface-dim": "#e5e2d9",
+                        "tertiary": "#006b99",
+                        "secondary-dim": "#715300",
+                        "secondary": "#815f00",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#f6ba1e",
+                        "on-secondary-fixed-variant": "#684c00",
+                        "on-secondary-container": "#5c4300",
+                        "on-error-container": "#570008",
+                        "primary": "#00734e",
+                        "surface-container": "#f6f3eb",
+                        "background": "#fdffda",
+                        "on-secondary-fixed": "#443100",
+                        "primary-fixed": "#69f6b8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"],
+                        "game": ["'Press Start 2P'"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .pixel-border {
+            box-shadow: 
+                0 -4px 0 0 #bbb9b3,
+                0 4px 0 0 #bbb9b3,
+                -4px 0 0 0 #bbb9b3,
+                4px 0 0 0 #bbb9b3;
+        }
+        .chunky-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
+        }
+        .btn-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary-container">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full w-64 bg-[#f6f3eb] border-r-4 border-[#bbb9b3] p-4 space-y-4">
+<div class="flex flex-col items-center pb-6 space-y-3">
+<div class="w-20 h-20 bg-surface-container-highest border-4 border-primary">
+<img alt="Hero Portrait" class="w-full h-full object-cover" data-alt="Pixel art portrait of a noble paladin with golden armor and a stoic expression, 16-bit RPG character style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXdizrI4d64_AKzb2-7JxPxO6nXO0co4qW_CZaNKtEZ2LvRX4DE4FgdKcQAH3xlSEYN-79nx2kcUAUd2e9qsy7ns5LuKVHpVGG9nGwcL6xLUEwR_FHvCOcbEOtYwmEXMs79PZCZxqkRDFe8WbJczAk7uc1LdvxDS_Zuq0WA2ekrYwcue5alaPHGURlJ3XHex34GynzQAqE6CDP4nswro3YD4N3H-TBvaR7o8vMYzdWCp9aVfKGvCY6iH5sg4q0kdaipzOAAztJAgiG"/>
+</div>
+<div class="text-center">
+<p class="font-headline font-bold text-xs tracking-widest text-primary uppercase">Level 15 Paladin</p>
+<p class="font-body text-xs text-on-surface-variant uppercase tracking-tighter">The Quest Log</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center px-4 py-3 bg-[#00734e] text-white shadow-[4px_4px_0px_0px_#006544] font-headline uppercase text-sm tracking-widest transition-all duration-0" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">groups</span>
+                    Tavern
+                </a>
+<a class="flex items-center px-4 py-3 text-stone-700 hover:bg-[#f0eee5] font-headline uppercase text-sm tracking-widest transition-all duration-0 hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2" href="#">
+<span class="material-symbols-outlined mr-3">storefront</span>
+                    Market
+                </a>
+<a class="flex items-center px-4 py-3 text-stone-700 hover:bg-[#f0eee5] font-headline uppercase text-sm tracking-widest transition-all duration-0 hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2" href="#">
+<span class="material-symbols-outlined mr-3">bar_chart</span>
+                    Stats
+                </a>
+</nav>
+<div class="pt-4 border-t-4 border-outline-variant space-y-2">
+<button class="w-full py-3 bg-primary text-on-primary font-headline font-bold uppercase text-sm tracking-widest shadow-[4px_4px_0px_0px_#006544] btn-press">
+                    New Quest
+                </button>
+<a class="flex items-center px-4 py-2 text-stone-700 hover:bg-[#f0eee5] font-headline uppercase text-xs tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center px-4 py-2 text-stone-700 hover:bg-[#f0eee5] font-headline uppercase text-xs tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined mr-3 text-sm">logout</span>
+                    Log Out
+                </a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="bg-[#fdffda] border-b-4 border-[#bbb9b3] flex justify-between items-center w-full px-6 py-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<h1 class="text-2xl font-black text-[#00734e] uppercase font-headline tracking-tight">Pixel Quest</h1>
+<div class="h-6 w-1 bg-outline-variant mx-2"></div>
+<span class="font-headline font-bold text-on-surface-variant uppercase text-sm tracking-widest">Hall of Heroes</span>
+</div>
+<div class="flex items-center space-x-6">
+<div class="hidden lg:flex space-x-4">
+<span class="material-symbols-outlined text-[#00734e] cursor-pointer hover:bg-[#f6f3eb] p-1 transition-all">favorite</span>
+<span class="material-symbols-outlined text-[#00734e] cursor-pointer hover:bg-[#f6f3eb] p-1 transition-all">bolt</span>
+<span class="material-symbols-outlined text-[#00734e] cursor-pointer hover:bg-[#f6f3eb] p-1 transition-all">payments</span>
+<span class="material-symbols-outlined text-[#00734e] cursor-pointer hover:bg-[#f6f3eb] p-1 transition-all">military_tech</span>
+</div>
+<div class="w-10 h-10 border-2 border-primary bg-surface-container-high overflow-hidden">
+<img alt="Character Avatar" class="w-full h-full object-cover" data-alt="Small pixel art icon of a paladin's steel helmet with a red plume, 16-bit RPG inventory style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdJ6q3qtUhndcA9y3zoMpY21d-z0QTWZgy0F3p3NMKFt_4ps_bWD1HpXenLX2mI5xkFxSigixzoIxHXF5cbOBYmkc3OTCyzV7GohRumdF3HnCBnR0wCo7Q-yVOzOOHFjpaJP-qR0PF4Sw0KbDSK2eRyXgujTWHj4TlLSYGKENc92WgtmA9qLYxUkuuRz6OqcHmhjMjxjZWQfiH69kAf5zZ8ACCkjPNDfcoo7ib38hEvJ14cY_bBrfPyZ7Rqb7GNtJn-ep6W3IF0nh-"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area (Canvas) -->
+<main class="flex-1 overflow-y-auto bg-surface p-8">
+<div class="max-w-6xl mx-auto space-y-8">
+<!-- Header Section with Clan Tabs -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-4 border-outline-variant pb-6">
+<div class="space-y-2">
+<h2 class="text-4xl font-headline font-black text-on-surface uppercase tracking-tighter">The Global Hall of Heroes</h2>
+<p class="text-on-surface-variant font-body">Behold the legendary adventurers of the Pixel Realm.</p>
+</div>
+<!-- Clan Tabs (Bento Style Selection) -->
+<div class="flex bg-surface-container-high p-1">
+<button class="px-6 py-2 bg-primary text-on-primary font-headline uppercase text-xs tracking-widest shadow-[2px_2px_0px_0px_#006544]">Global</button>
+<button class="px-6 py-2 hover:bg-surface-container-highest text-on-surface-variant font-headline uppercase text-xs tracking-widest transition-all">Iron Guard</button>
+<button class="px-6 py-2 hover:bg-surface-container-highest text-on-surface-variant font-headline uppercase text-xs tracking-widest transition-all">Shadow Syndicate</button>
+<button class="px-6 py-2 hover:bg-surface-container-highest text-on-surface-variant font-headline uppercase text-xs tracking-widest transition-all">Mage's Circle</button>
+</div>
+</div>
+<!-- Top 3 Heroes Spotlight (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Second Place -->
+<div class="bg-surface-container mt-8 p-6 border-b-4 border-r-4 border-outline-variant relative">
+<div class="absolute -top-4 -left-4 bg-surface-dim border-2 border-outline px-3 py-1 font-game text-[10px] text-on-surface">RANK 2</div>
+<div class="flex flex-col items-center space-y-4">
+<div class="w-24 h-24 bg-surface-container-highest border-4 border-secondary-fixed p-1">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="Pixel art archer character with green tunic and longbow, fantasy RPG sprite style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxDgGUVG6NYbwMn6bFFDgeE9NICRnorXSHKK488YX080gvP98NRiuY9AJvtctVIbB4el4RCtwbOAUooMsQEfeHDuD6ceMvkFyGkFEOgxl2F4FZoMBCCG95iACSe9VCuyNcpgrbKigPUgom1cFQNgtl7VNUxQy7nH-ULtqPxY3N31C_J5RlIOM_mEb3g4lfe8lFt3Ed55Vq9y_YwhuEcVpW994GdaeTk2qfNdT3iQaZH0cQ8RS-4X_42UM-eFbqexlOHItTnQoVNHPr"/>
+</div>
+<div class="text-center">
+<p class="font-headline font-bold text-lg text-on-surface uppercase tracking-tight">Elowen_Swift</p>
+<p class="font-game text-[10px] text-secondary">LVL 48 RANGER</p>
+</div>
+<div class="bg-surface-container-low w-full p-3 flex justify-between items-center">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-game text-xs">84,200 GP</span>
+</div>
+</div>
+</div>
+<!-- First Place (Elevated) -->
+<div class="bg-primary-container p-8 border-b-8 border-r-8 border-primary-dim relative -top-4 transform scale-105 z-10">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-secondary-fixed border-4 border-on-secondary-container px-4 py-2 font-game text-xs text-on-secondary-container shadow-lg">THE CHAMPION</div>
+<div class="flex flex-col items-center space-y-4">
+<div class="w-32 h-32 bg-surface-container-lowest border-8 border-secondary-fixed p-2 shadow-xl">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="Epic pixel art wizard with glowing blue staff and purple robes, intricate 16-bit detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDonk4Kx_yG_43-H5hovuJ1b9-r2ZPf9_o-xuMgAjHCKsS8uxxG5q_jIXL_zwouVd1ME2a5-qPfXqthbcAPoR4hQJSPAq_kCL49-71MK7pR341I1ZRlIbna5EFf9RtcQ8XG881sIuxK_edECbOAgFgx-zMLw7PRnGH97FzAbRjLlV8lbnM9tdf9xvEVwJbE0rCjreb8pr6j_TYt4oJ5baRx8kCOSaKSstN6z0vZUGL94f4A86Ed7_mYkGZ6sw1227isjImmt3_bcoh_"/>
+</div>
+<div class="text-center">
+<p class="font-headline font-black text-2xl text-on-primary-container uppercase tracking-tight">Archmage_Xan</p>
+<p class="font-game text-xs text-on-primary-fixed-variant">LVL 62 WIZARD</p>
+</div>
+<div class="bg-primary p-4 w-full flex justify-between items-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-game text-sm tracking-widest">142,500 GP</span>
+</div>
+</div>
+</div>
+<!-- Third Place -->
+<div class="bg-surface-container mt-8 p-6 border-b-4 border-r-4 border-outline-variant relative">
+<div class="absolute -top-4 -right-4 bg-surface-dim border-2 border-outline px-3 py-1 font-game text-[10px] text-on-surface">RANK 3</div>
+<div class="flex flex-col items-center space-y-4">
+<div class="w-24 h-24 bg-surface-container-highest border-4 border-secondary p-1">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="Grizzled pixel art dwarf warrior with a massive axe and braided beard, 16-bit RPG aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQvYUCpqbNxSHeyc7LATK6ipal1NbXMiQhj70I8Ldz-WMUKLtA7xPN4ZN_m-nNPEBYiM-p9zF43ZWwLezs9ZGtVSnJioZUew3GppvA_80Lz4VWzQGMuVsuTQ5OE76HSdeM1ciuhAoG8BRlhiCC9nj2tMq4lvPCI7Pd9lu67nsXTDDUzr5EtXMLg725MDOfXS4QKgawKm5_0ogiFOg0J3hFVhldKBfB3MdwBht46zI-Ohd5vw6J-wJqWg5Txtg0lZq5qEWDEdmtZZhR"/>
+</div>
+<div class="text-center">
+<p class="font-headline font-bold text-lg text-on-surface uppercase tracking-tight">Iron_Thane</p>
+<p class="font-game text-[10px] text-secondary">LVL 45 BERSERKER</p>
+</div>
+<div class="bg-surface-container-low w-full p-3 flex justify-between items-center">
+<span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-game text-xs">79,150 GP</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Leaderboard Table -->
+<div class="bg-surface-container-low border-b-4 border-r-4 border-outline-variant overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b-4 border-outline-variant">
+<th class="px-6 py-4 font-game text-[10px] text-on-surface-variant uppercase">Rank</th>
+<th class="px-6 py-4 font-game text-[10px] text-on-surface-variant uppercase">Hero</th>
+<th class="px-6 py-4 font-game text-[10px] text-on-surface-variant uppercase">Clan</th>
+<th class="px-6 py-4 font-game text-[10px] text-on-surface-variant uppercase text-center">Level</th>
+<th class="px-6 py-4 font-game text-[10px] text-on-surface-variant uppercase text-right">Gold Earned</th>
+</tr>
+</thead>
+<tbody class="divide-y-4 divide-outline-variant/10">
+<!-- Rank 4 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4 font-game text-xs text-on-surface-variant">04</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-variant border-2 border-outline-variant">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="Pixel art rogue with a black hood and twin daggers, dark 16-bit RPG style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC_Z_0o2SENrMoLFb7zXB5w1g93P_mupe1cJs1WWyOaE9-wbzDXjyJrUYuff2DzabQ9_rcLoICdL4pHkbZrRFIvZtj_MZQmMYplIMwGb3l9BdJ2CZ7IyHRP38yyTKaEYrxVFY5rgwPUYkIVnI_4_nsTDt-9lPzdmzY3Vz9ZdysgRHKwCKxS_n9tUVEWeahLuoBAxgBCQtDdsG6gu_OepcnCNsL1zsBIzaCxZ9lEcEvPXTfwD8UBL4ZCUNXoOhOHmpeUDyV-jGnknpw"/>
+</div>
+<span class="font-headline font-bold text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors">Shadow_Stalker</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body text-xs text-on-surface-variant uppercase tracking-widest">Shadow Syndicate</td>
+<td class="px-6 py-4 text-center">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container font-game text-[10px]">LVL 42</span>
+</td>
+<td class="px-6 py-4 text-right font-game text-xs text-secondary">65,400 GP</td>
+</tr>
+<!-- Rank 5 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4 font-game text-xs text-on-surface-variant">05</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-variant border-2 border-outline-variant">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="Pixel art pyromancer with flaming hair and red robes, fiery 16-bit character sprite" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6OokFrdz8DfLPBflabtx6Ekye9yG9YnwLj19eR7FAkHRIzBe2mduqEcOeq7U9Fg0wFIE8MH8oF6Hjc-dj__j1Vh_-io0iZWwD2v17BJP9p5BI33MYMLGgh2d3DL1NeuoRKZT24Z5zScDiXDck7s0a8pB3f1ehTCJdP9RkWguwHmYySXz7Gw0o5NMgtqCCl3eIIiatj1iyHp9Pkv5krwAlvplR6snqm5ZfjF8PzGEJKMR0s1r7ZBoJ2vfUlvWvV4O0IAxJUv9kHORJ"/>
+</div>
+<span class="font-headline font-bold text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors">Ember_Soul</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body text-xs text-on-surface-variant uppercase tracking-widest">Mage's Circle</td>
+<td class="px-6 py-4 text-center">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container font-game text-[10px]">LVL 39</span>
+</td>
+<td class="px-6 py-4 text-right font-game text-xs text-secondary">58,200 GP</td>
+</tr>
+<!-- CURRENT USER HIGHLIGHT (Rank 152) -->
+<tr class="bg-primary/10 border-l-8 border-primary">
+<td class="px-6 py-4 font-game text-xs text-primary font-bold">152</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-container border-2 border-primary relative">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="Pixel art paladin with shining silver armor, representing the user's character" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeYn9F_GzLsKBTO62n91kjB6SCY7kD_FHTlNVSxs9zByBewvyTnyefasTiYgBQGLCzzh8grGEw5-oFaHVk4NoqHyFOhH2UrycFHuIR9vHB6Nl61Kg9Fg7fbEZqWSfeLnwFu_pFP17cOiA8b5R20HgKpj6ExeU9lm3HmNwtfcvV-us61o-ARBgtUcFi4mZy-vDd7sVULjfVPx1se_-rSelrxyWHAH5QNZzIc1YhTI0rAZydWW4XQaTRdbQ3WBYPcyQ9Lb7PhrjXP5ar"/>
+<div class="absolute -top-2 -right-2 bg-primary text-on-primary text-[8px] font-game px-1">YOU</div>
+</div>
+<span class="font-headline font-extrabold text-primary uppercase tracking-tight">Sir_You_Hero</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body text-xs text-primary font-bold uppercase tracking-widest">Iron Guard</td>
+<td class="px-6 py-4 text-center">
+<span class="px-2 py-1 bg-primary text-on-primary font-game text-[10px]">LVL 15</span>
+</td>
+<td class="px-6 py-4 text-right font-game text-xs text-primary-dim font-bold">12,450 GP</td>
+</tr>
+<!-- Rank 153 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4 font-game text-xs text-on-surface-variant">153</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-variant border-2 border-outline-variant">
+<img alt="Hero Avatar" class="w-full h-full object-cover" data-alt="Pixel art alchemist with goggles and bubbling potions, 16-bit RPG shopkeeper style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfjTwT9uuDFe97Xu7EbDgvWZVlNcJcK1nTdNiBSDPWOJc9yPwh3v_wEax-kRFPm2grK19s-B2upUAlT08lnsj6PhC1BFqDje7-U5I7HtySc3HiYWQFtTe6sxh3K7nDWe6_ESCYTZEie0xJY9TZ2r4IhNzUKz74qyM4O04ebke88VgU-30MuB-GYeMZytJD57WEuvKdW0pn0qZaATnnKdsQ7_xLgSGclZv9w8HM9pnYveGX78Ta6IWt5SrSXTqq9VAQrWx6fcRK1lxI"/>
+</div>
+<span class="font-headline font-bold text-on-surface uppercase tracking-tight group-hover:text-primary transition-colors">Mix_A_Lot</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body text-xs text-on-surface-variant uppercase tracking-widest">Independent</td>
+<td class="px-6 py-4 text-center">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container font-game text-[10px]">LVL 14</span>
+</td>
+<td class="px-6 py-4 text-right font-game text-xs text-secondary">11,800 GP</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer / Pagination (Tactile Style) -->
+<div class="flex justify-between items-center pb-12">
+<div class="bg-surface-container-high px-4 py-2 border-2 border-outline-variant font-game text-[10px] text-on-surface-variant">
+                            SHOWING HEROES 1 - 25 OF 12,402
+                        </div>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center bg-surface-container-highest border-b-4 border-r-4 border-outline-variant hover:bg-surface-dim btn-press">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-4 h-10 flex items-center justify-center bg-primary text-on-primary font-game text-xs shadow-[4px_4px_0px_0px_#006544] btn-press">
+                                1
+                            </button>
+<button class="px-4 h-10 flex items-center justify-center bg-surface-container-highest border-b-4 border-r-4 border-outline-variant hover:bg-surface-dim font-game text-xs btn-press">
+                                2
+                            </button>
+<button class="px-4 h-10 flex items-center justify-center bg-surface-container-highest border-b-4 border-r-4 border-outline-variant hover:bg-surface-dim font-game text-xs btn-press">
+                                3
+                            </button>
+<button class="w-10 h-10 flex items-center justify-center bg-surface-container-highest border-b-4 border-r-4 border-outline-variant hover:bg-surface-dim btn-press">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
