@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl, authHeaders } from '../lib/api';
 
 const Stats = () => {
   const { user, token } = useAuth();
@@ -7,7 +8,7 @@ const Stats = () => {
 
   useEffect(() => {
     const fetchTasks = async () => {
-      const res = await fetch('http://localhost:3000/api/tasks', { headers: { 'Authorization': `Bearer ${token}` } });
+      const res = await fetch(apiUrl('/api/tasks'), { headers: authHeaders(token) });
       const data = await res.json();
       setTasks(data);
     };

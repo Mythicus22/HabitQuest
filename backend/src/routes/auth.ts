@@ -54,8 +54,13 @@ router.get('/me', authenticate, async (req: AuthRequest, res: Response): Promise
 });
 
 router.get('/upload-signature', async (req: Request, res: Response): Promise<void> => {
+  if (!process.env.CLOUDINARY_API_SECRET || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_CLOUD_NAME) {
+    res.status(503).json({ error: 'Cloudinary is not configured on this server' });
+    return;
+  }
+
   const timestamp = Math.round(Date.now() / 1000);
-  const signature = cloudinary.utils.api_sign_request({ timestamp, folder: 'habit-quest-avatars' }, process.env.CLOUDINARY_API_SECRET!);
+  const signature = cloudinary.utils.api_sign_request({ timestamp, folder: 'habit-quest-avatars' }, process.env.CLOUDINARY_API_SECRET);
   res.json({ timestamp, signature, apiKey: process.env.CLOUDINARY_API_KEY, cloudName: process.env.CLOUDINARY_CLOUD_NAME });
 });
 

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useAudio } from '../context/AudioContext';
 import { useToast } from '../context/ToastContext';
 import { useNavigate } from 'react-router-dom';
+import { apiUrl, authHeaders } from '../lib/api';
 
 const Guild = () => {
   const { token, user } = useAuth();
@@ -22,8 +23,8 @@ const Guild = () => {
 
   const fetchGuilds = async () => {
     try {
-      const res = await fetch('http://localhost:3000/api/guilds', {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const res = await fetch(apiUrl('/api/guilds'), {
+        headers: authHeaders(token)
       });
       const data = await res.json();
       setGuilds(data);
@@ -36,11 +37,11 @@ const Guild = () => {
     e.preventDefault();
     if (!newGuildData.name) return;
     try {
-      const res = await fetch('http://localhost:3000/api/guilds', {
+      const res = await fetch(apiUrl('/api/guilds'), {
         method: 'POST',
         headers: {
+          ...authHeaders(token),
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify(newGuildData)
       });
@@ -60,9 +61,9 @@ const Guild = () => {
     playClick();
     try {
       if (isPrivate) {
-        const res = await fetch(`http://localhost:3000/api/guilds/${guildId}/request`, {
+        const res = await fetch(apiUrl(`/api/guilds/${guildId}/request`), {
           method: 'POST',
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: authHeaders(token)
         });
         if (res.ok) {
           showToast("Join request sent!", "success");
@@ -71,9 +72,9 @@ const Guild = () => {
           showToast("Request already sent or failed.", "error");
         }
       } else {
-        const res = await fetch(`http://localhost:3000/api/guilds/${guildId}/join`, {
+        const res = await fetch(apiUrl(`/api/guilds/${guildId}/join`), {
           method: 'POST',
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: authHeaders(token)
         });
         if (res.ok) {
           showToast("Joined guild!", "success");
@@ -92,7 +93,7 @@ const Guild = () => {
     if (!file) return;
     showToast("Uploading Icon...", "info");
     try {
-      const sigRes = await fetch('http://localhost:3000/api/auth/upload-signature');
+      const sigRes = await fetch(apiUrl('/api/auth/upload-signature'));
       const { timestamp, signature, apiKey, cloudName } = await sigRes.json();
       const formData = new FormData();
       formData.append('file', file);

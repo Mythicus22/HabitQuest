@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import SiteFooter from '../components/SiteFooter';
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -158,29 +159,7 @@ const LandingPage = () => {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-surface-container-high py-8 border-t-2 border-outline-variant mt-12">
-        <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div>
-            <h4 className="font-headline font-black text-primary uppercase text-lg">Pixel Quest</h4>
-            <p className="font-pixel text-[8px] text-on-surface-variant mt-1">© 2024 Pixel Quest. All loot belongs to the player.</p>
-          </div>
-          <div className="flex gap-6 font-headline text-sm text-on-surface-variant underline decoration-outline-variant hover:decoration-primary underline-offset-4">
-            <span onClick={() => navigate('/player-manual')} className="hover:text-primary transition-colors cursor-pointer">The Scroll (Blog)</span>
-            <span onClick={() => navigate('/player-manual')} className="hover:text-primary transition-colors cursor-pointer">Player Guide</span>
-            <span onClick={() => alert('Terms: Dont skip dailies.')} className="hover:text-primary transition-colors cursor-pointer">Terms of Service</span>
-            <span onClick={() => alert('Discord coming soon!')} className="hover:text-primary transition-colors cursor-pointer">Discord</span>
-          </div>
-          <div className="flex gap-2">
-            <button className="w-8 h-8 border-2 border-outline-variant flex items-center justify-center hover:bg-surface-container hover:text-primary transition-colors">
-              <span className="material-symbols-outlined text-sm">share</span>
-            </button>
-            <button className="w-8 h-8 border-2 border-outline-variant flex items-center justify-center hover:bg-surface-container hover:text-primary transition-colors">
-              <span className="material-symbols-outlined text-sm">mail</span>
-            </button>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

@@ -3,6 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import { useAudio } from '../context/AudioContext';
 import { useToast } from '../context/ToastContext';
 import { useNavigate } from 'react-router-dom';
+import DailyStartModal from '../components/DailyStartModal';
+import { apiUrl, authHeaders } from '../lib/api';
 
 const Dashboard = () => {
   const { user, token, refreshUser } = useAuth();
@@ -15,6 +17,8 @@ const Dashboard = () => {
   const [inventory, setInventory] = useState([]);
   const [showCompleted, setShowCompleted] = useState(false);
   const [selectedInventoryItem, setSelectedInventoryItem] = useState(null);
+  const [showDailyStart, setShowDailyStart] = useState(false);
+  const [isDataLoaded, setIsDataLoaded] = useState(false);
   
   const fileInputRef = useRef(null);
 
@@ -22,16 +26,27 @@ const Dashboard = () => {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    if (!isDataLoaded || !user?.id) return;
+    const today = new Date();
+    const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    const storageKey = `pixel-quest-daily-start:${user.id}:${todayKey}`;
+    if (!localStorage.getItem(storageKey)) {
+      setShowDailyStart(true);
+    }
+  }, [isDataLoaded, user?.id]);
+
   const fetchData = async () => {
     try {
       const [tasksRes, rewardsRes, invRes] = await Promise.all([
-        fetch('http://localhost:3000/api/tasks', { headers: { 'Authorization': `Bearer ${token}` } }),
-        fetch('http://localhost:3000/api/rewards', { headers: { 'Authorization': `Bearer ${token}` } }),
-        fetch('http://localhost:3000/api/rewards/inventory', { headers: { 'Authorization': `Bearer ${token}` } })
+        fetch(apiUrl('/api/tasks'), { headers: authHeaders(token) }),
+        fetch(apiUrl('/api/rewards'), { headers: authHeaders(token) }),
+        fetch(apiUrl('/api/rewards/inventory'), { headers: authHeaders(token) })
       ]);
       setTasks(await tasksRes.json());
       setRewards(await rewardsRes.json());
       setInventory(await invRes.json());
+      setIsDataLoaded(true);
     } catch (error) {
       console.error('Failed to fetch data', error);
     }
@@ -50,9 +65,9 @@ const Dashboard = () => {
     showToast("Quest Completed! Gained XP.", "success");
 
     try {
-      const res = await fetch(`http://localhost:3000/api/tasks/${taskId}/complete`, {
+      const res = await fetch(apiUrl(`/api/tasks/${taskId}/complete`), {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: authHeaders(token)
       });
       if (res.ok) {
         fetchData();
@@ -69,9 +84,9 @@ const Dashboard = () => {
     playDelete();
     try {
       setTasks(prev => prev.filter(t => t.id !== taskId));
-      await fetch(`http://localhost:3000/api/tasks/${taskId}`, {
+      await fetch(apiUrl(`/api/tasks/${taskId}`), {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: authHeaders(token)
       });
       showToast("Quest Abandoned.", "error");
       fetchData();
@@ -82,9 +97,9 @@ const Dashboard = () => {
 
   const purchaseReward = async (rewardId) => {
     try {
-      const res = await fetch(`http://localhost:3000/api/rewards/${rewardId}/purchase`, {
+      const res = await fetch(apiUrl(`/api/rewards/${rewardId}/purchase`), {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: authHeaders(token)
       });
       if (res.ok) {
         playLoot();
@@ -105,9 +120,9 @@ const Dashboard = () => {
     setInventory(prev => prev.filter(i => i.id !== itemId));
     showToast("Reward Consumed!", "info");
     try {
-      await fetch(`http://localhost:3000/api/rewards/inventory/${itemId}`, {
+      await fetch(apiUrl(`/api/rewards/inventory/${itemId}`), {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: authHeaders(token)
       });
     } catch (error) {
       console.error('Failed to consume item', error);
@@ -121,8 +136,8 @@ const Dashboard = () => {
 
     showToast("Uploading Avatar...", "info");
     try {
-      const sigRes = await fetch('http://localhost:3000/api/auth/upload-signature', {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const sigRes = await fetch(apiUrl('/api/auth/upload-signature'), {
+        headers: authHeaders(token)
       });
       const { timestamp, signature, apiKey, cloudName } = await sigRes.json();
 
@@ -139,9 +154,9 @@ const Dashboard = () => {
       });
       const data = await res.json();
       if (data.secure_url) {
-        await fetch('http://localhost:3000/api/auth/avatar', {
+        await fetch(apiUrl('/api/auth/avatar'), {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          headers: authHeaders(token, { 'Content-Type': 'application/json' }),
           body: JSON.stringify({ avatarUrl: data.secure_url })
         });
         showToast("Avatar Updated Successfully!", "success");
@@ -155,9 +170,28 @@ const Dashboard = () => {
   const habits = tasks.filter(t => t.type === 'habit');
   const dailies = tasks.filter(t => t.type === 'daily' && (showCompleted || !t.completedToday));
   const todos = tasks.filter(t => t.type === 'todo' && (showCompleted || !t.isCompleted));
+  const allDailies = tasks.filter(t => t.type === 'daily');
+  const completedDailies = allDailies.filter(t => t.completedToday).length;
+  const activeTodos = tasks.filter(t => t.type === 'todo' && !t.isCompleted).length;
+  const dailyPercent = allDailies.length ? Math.round((completedDailies / allDailies.length) * 100) : 0;
+
+  const handleDailyStartComplete = () => {
+    setShowDailyStart(false);
+    fetchData();
+    refreshUser();
+  };
 
   return (
     <div className="space-y-8 animate-[fadeIn_0.5s_ease-out] relative">
+      {showDailyStart && (
+        <DailyStartModal
+          user={user}
+          token={token}
+          tasks={tasks}
+          onCreated={handleDailyStartComplete}
+        />
+      )}
+
       <div className="flex justify-end mb-4">
         <button 
           onClick={() => { playClick(); setShowCompleted(!showCompleted); }}
@@ -216,6 +250,31 @@ const Dashboard = () => {
           <div className="bg-surface-container-high p-4 border-2 border-outline-variant text-center min-w-[120px]">
             <p className="font-pixel text-[10px] text-primary">STREAK</p>
             <p className="font-headline font-black text-2xl text-primary">{Math.max(0, ...tasks.filter(t => t.type === 'daily').map(t => t.streak || 0))}d</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="quest-metric-card">
+          <span className="material-symbols-outlined text-primary filled">flag</span>
+          <div>
+            <p className="font-pixel text-[8px] uppercase text-on-surface-variant">Daily Progress</p>
+            <p className="font-headline font-black text-2xl">{completedDailies}/{allDailies.length} complete</p>
+          </div>
+          <div className="absolute bottom-0 left-0 h-1 bg-primary transition-all duration-700" style={{ width: `${dailyPercent}%` }} />
+        </div>
+        <div className="quest-metric-card">
+          <span className="material-symbols-outlined text-secondary filled">local_fire_department</span>
+          <div>
+            <p className="font-pixel text-[8px] uppercase text-on-surface-variant">Best Streak</p>
+            <p className="font-headline font-black text-2xl">{Math.max(0, ...allDailies.map(t => t.streak || 0))} days</p>
+          </div>
+        </div>
+        <div className="quest-metric-card">
+          <span className="material-symbols-outlined text-tertiary filled">assignment</span>
+          <div>
+            <p className="font-pixel text-[8px] uppercase text-on-surface-variant">Open To-Dos</p>
+            <p className="font-headline font-black text-2xl">{activeTodos} quests</p>
           </div>
         </div>
       </section>

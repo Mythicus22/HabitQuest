@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl, authHeaders } from '../lib/api';
 
 const Leaderboard = () => {
   const { token, user: currentUser } = useAuth();
@@ -8,8 +9,8 @@ const Leaderboard = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await fetch('http://localhost:3000/api/users/leaderboard', {
-          headers: { 'Authorization': `Bearer ${token}` }
+        const res = await fetch(apiUrl('/api/users/leaderboard'), {
+          headers: authHeaders(token)
         });
         const data = await res.json();
         // The backend /api/users/leaderboard returns users ordered by xp desc

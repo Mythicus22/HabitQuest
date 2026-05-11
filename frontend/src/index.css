@@ -111,6 +111,26 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes questPop {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes scrollUnfurl {
+  from { opacity: 0; transform: translateY(16px) scaleY(0.88); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
 @layer utilities {
   .pixel-border {
     box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
@@ -120,6 +140,44 @@
   }
   .pixel-button-shadow-secondary {
     box-shadow: 4px 4px 0px 0px #715300;
+  }
+  .quest-metric-card {
+    @apply relative overflow-hidden bg-surface-container-lowest border-2 border-outline-variant p-4 flex items-center gap-4 transition-all duration-300;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.08);
+  }
+  .quest-metric-card:hover {
+    @apply -translate-y-1 border-primary bg-surface-container-low;
+    box-shadow: 6px 6px 0px 0px rgba(0,115,78,0.16);
+  }
+  .footer-social {
+    @apply flex items-center gap-2 border border-outline px-3 py-2 font-headline text-xs uppercase tracking-wide hover:bg-primary hover:text-white transition-colors;
+  }
+  .footer-terms-button {
+    @apply flex items-center gap-2 bg-primary text-white px-4 py-3 font-headline font-black uppercase text-xs hover:bg-primary-dim transition-colors;
+  }
+  .scroll-dialog {
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255,255,255,0.45), transparent 18%),
+      linear-gradient(90deg, #d7a85c 0%, #f3d9a5 8%, #fff0c9 50%, #f3d9a5 92%, #d7a85c 100%);
+    border-left: 10px solid #7a5427;
+    border-right: 10px solid #7a5427;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 0 30px rgba(89,55,18,0.25);
+  }
+  .scroll-cap {
+    @apply absolute left-1/2 h-8 w-[92%] -translate-x-1/2 rounded-full;
+    background: linear-gradient(180deg, #8c642f, #d8aa5f 45%, #7a5427);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.24);
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(187,185,179,0.35);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #82807b;
+    border: 2px solid rgba(250,248,240,0.7);
   }
 }
 

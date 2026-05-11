@@ -4,6 +4,7 @@ import { useAudio } from '../context/AudioContext';
 import { useToast } from '../context/ToastContext';
 import { useParams, useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
+import { apiUrl, authHeaders, SOCKET_URL } from '../lib/api';
 
 const GuildChat = () => {
   const { id } = useParams();
@@ -24,7 +25,7 @@ const GuildChat = () => {
 
   useEffect(() => {
     fetchGuildData();
-    const newSocket = io('http://localhost:3000', {
+    const newSocket = io(SOCKET_URL, {
       auth: { token }
     });
     setSocket(newSocket);
@@ -42,8 +43,8 @@ const GuildChat = () => {
 
   const fetchGuildData = async () => {
     try {
-      const res = await fetch(`http://localhost:3000/api/guilds/${id}`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const res = await fetch(apiUrl(`/api/guilds/${id}`), {
+        headers: authHeaders(token)
       });
       const currentGuild = await res.json();
       if (currentGuild && currentGuild.id) {
@@ -72,9 +73,9 @@ const GuildChat = () => {
     if (!window.confirm("Leave this guild?")) return;
     playError();
     try {
-      await fetch(`http://localhost:3000/api/guilds/${id}/leave`, {
+      await fetch(apiUrl(`/api/guilds/${id}/leave`), {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: authHeaders(token)
       });
       showToast("You have left the guild.", "error");
       navigate('/guild');
@@ -87,9 +88,9 @@ const GuildChat = () => {
     playClick();
     try {
       const endpoint = action === 'accept' ? 'accept' : 'reject';
-      const res = await fetch(`http://localhost:3000/api/guilds/requests/${reqId}/${endpoint}`, {
+      const res = await fetch(apiUrl(`/api/guilds/requests/${reqId}/${endpoint}`), {
          method: 'POST',
-         headers: { 'Authorization': `Bearer ${token}` }
+         headers: authHeaders(token)
       });
       if (res.ok) {
          showToast(`Request ${action}ed!`, "success");

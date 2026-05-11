@@ -4,6 +4,7 @@ import { authenticate, AuthRequest } from '../middleware/auth';
 import { io } from '../index';
 
 const router = Router();
+const getParam = (value: string | string[]) => Array.isArray(value) ? value[0] : value;
 
 router.get('/', authenticate, async (req: AuthRequest, res: Response) => {
   const guilds = await prisma.guild.findMany({
@@ -30,7 +31,41 @@ router.post('/', authenticate, async (req: AuthRequest, res: Response) => {
 });
 
 router.post('/:id/join', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
-  const { id } = req.params;
+  const id = getParam(req.params.id);
+  const guild = await prisma.guild.findUnique({
+    where: { id },
+    include: { members: true },
+  });
+
+  if (!guild) {
+    res.status(404).json({ error: 'Guild not found' });
+    return;
+  }
+
+  if (guild.isPrivate) {
+    res.status(400).json({ error: 'Private guilds require a join request' });
+    return;
+  }
+
+  if (guild.members.some((member) => member.userId === req.user!.id)) {
+    res.status(400).json({ error: 'Already a member' });
+    return;
+  }
+
+  if (guild.members.length >= guild.maxMembers) {
+    res.status(400).json({ error: 'Guild is full' });
+    return;
+  }
+
+  const member = await prisma.guildMember.create({
+    data: { guildId: id, userId: req.user!.id, role: 'member' },
+  });
+
+  res.json(member);
+});
+
+router.post('/:id/request', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
+  const id = getParam(req.params.id);
   const existing = await prisma.guildRequest.findUnique({
     where: { guildId_userId: { guildId: id, userId: req.user!.id } }
   });
@@ -45,7 +80,7 @@ router.post('/:id/join', authenticate, async (req: AuthRequest, res: Response): 
 });
 
 router.get('/:id/requests', authenticate, async (req: AuthRequest, res: Response) => {
-  const { id } = req.params;
+  const id = getParam(req.params.id);
   const requests = await prisma.guildRequest.findMany({
     where: { guildId: id, status: 'PENDING' },
     include: { user: true }
@@ -53,21 +88,39 @@ router.get('/:id/requests', authenticate, async (req: AuthRequest, res: Response
   res.json(requests);
 });
 
-router.post('/:id/requests/:reqId/accept', authenticate, async (req: AuthRequest, res: Response) => {
-  const { id, reqId } = req.params;
-  
+router.post('/requests/:reqId/:action', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
+  const reqId = getParam(req.params.reqId);
+  const action = getParam(req.params.action);
+  const request = await prisma.guildRequest.findUnique({ where: { id: reqId } });
+
+  if (!request || request.status !== 'PENDING') {
+    res.status(404).json({ error: 'Pending request not found' });
+    return;
+  }
+
+  if (action === 'reject') {
+    await prisma.guildRequest.update({
+      where: { id: reqId },
+      data: { status: 'REJECTED' },
+    });
+    res.json({ success: true });
+    return;
+  }
+
+  if (action !== 'accept') {
+    res.status(400).json({ error: 'Invalid request action' });
+    return;
+  }
+
   await prisma.$transaction([
     prisma.guildRequest.update({
       where: { id: reqId },
       data: { status: 'ACCEPTED' }
     }),
-    // The user who made the request is added to the guild
-    prisma.guildMember.create({
-      data: {
-        guildId: id,
-        userId: (await prisma.guildRequest.findUnique({where: {id: reqId}}))!.userId,
-        role: 'member'
-      }
+    prisma.guildMember.upsert({
+      where: { guildId_userId: { guildId: request.guildId, userId: request.userId } },
+      update: {},
+      create: { guildId: request.guildId, userId: request.userId, role: 'member' },
     })
   ]);
   
@@ -75,7 +128,7 @@ router.post('/:id/requests/:reqId/accept', authenticate, async (req: AuthRequest
 });
 
 router.get('/:id', authenticate, async (req: AuthRequest, res: Response) => {
-  const { id } = req.params;
+  const id = getParam(req.params.id);
   const guild = await prisma.guild.findUnique({
     where: { id },
     include: {
@@ -95,7 +148,7 @@ router.get('/:id', authenticate, async (req: AuthRequest, res: Response) => {
 });
 
 router.get('/:id/messages', authenticate, async (req: AuthRequest, res: Response) => {
-  const { id } = req.params;
+  const id = getParam(req.params.id);
   const messages = await prisma.guildMessage.findMany({
     where: { guildId: id },
     include: { user: true },
@@ -105,7 +158,7 @@ router.get('/:id/messages', authenticate, async (req: AuthRequest, res: Response
 });
 
 router.post('/:id/messages', authenticate, async (req: AuthRequest, res: Response) => {
-  const { id } = req.params;
+  const id = getParam(req.params.id);
   const { content } = req.body;
   const msg = await prisma.guildMessage.create({
     data: {
@@ -119,6 +172,23 @@ router.post('/:id/messages', authenticate, async (req: AuthRequest, res: Respons
   io.to(`guild_${id}`).emit('new_message', msg);
   
   res.json(msg);
+});
+
+router.post('/:id/leave', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
+  const id = getParam(req.params.id);
+  const membership = await prisma.guildMember.findUnique({
+    where: { guildId_userId: { guildId: id, userId: req.user!.id } },
+  });
+
+  if (!membership) {
+    res.status(404).json({ error: 'Membership not found' });
+    return;
+  }
+
+  await prisma.guildMember.delete({
+    where: { guildId_userId: { guildId: id, userId: req.user!.id } },
+  });
+  res.json({ success: true });
 });
 
 export default router;

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useAudio } from '../context/AudioContext';
 import { useToast } from '../context/ToastContext';
 import { useNavigate } from 'react-router-dom';
+import { apiUrl, authHeaders } from '../lib/api';
 
 const REWARD_ICONS = [
   '/rewards/icon_potion_1776799226275.png',
@@ -26,11 +27,11 @@ const Bazaar = () => {
     if (!title || cost <= 0) return;
     
     playClick();
-    await fetch('http://localhost:3000/api/rewards', {
+    await fetch(apiUrl('/api/rewards'), {
       method: 'POST',
       headers: {
+        ...authHeaders(token),
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify({ title, cost, icon })
     });

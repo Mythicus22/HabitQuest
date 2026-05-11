@@ -5,10 +5,29 @@ import { io } from '../index';
 
 const router = Router();
 
+const getDayKey = (date = new Date()) => date.toISOString().split('T')[0];
+const getParam = (value: string | string[]) => Array.isArray(value) ? value[0] : value;
+
 router.get('/', authenticate, async (req: AuthRequest, res: Response) => {
+  const today = getDayKey();
+
+  await prisma.task.updateMany({
+    where: {
+      userId: req.user!.id,
+      type: 'daily',
+      completedToday: true,
+      OR: [
+        { lastCompletedAt: null },
+        { NOT: { lastCompletedAt: { gte: new Date(`${today}T00:00:00.000Z`) } } },
+      ],
+    },
+    data: { completedToday: false },
+  });
+
   const tasks = await prisma.task.findMany({ 
     where: { userId: req.user!.id },
-    include: { completions: true }
+    include: { completions: true },
+    orderBy: [{ type: 'asc' }, { createdAt: 'asc' }],
   });
   res.json(tasks);
 });
@@ -28,7 +47,7 @@ router.post('/', authenticate, async (req: AuthRequest, res: Response) => {
 });
 
 router.post('/:id/complete', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
-  const { id } = req.params;
+  const id = getParam(req.params.id);
   const task = await prisma.task.findUnique({ where: { id } });
 
   if (!task || task.userId !== req.user!.id) {
@@ -41,7 +60,7 @@ router.post('/:id/complete', authenticate, async (req: AuthRequest, res: Respons
     return;
   }
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = getDayKey();
 
   await prisma.$transaction(async (tx) => {
     // 1. Mark task as completed
@@ -82,8 +101,8 @@ router.post('/:id/complete', authenticate, async (req: AuthRequest, res: Respons
     if (task.attributeTag === 'strength') domainGain.strength = { increment: 10 };
     if (task.attributeTag === 'intelligence') domainGain.intelligence = { increment: 10 };
     if (task.attributeTag === 'vitality') domainGain.vitality = { increment: 10 };
-    if (task.attributeTag === 'charisma') domainGain.charisma = { increment: 10 }; // Need to add charisma to schema later if needed, wait, I'll map charisma to luck or add it? Let's assume schema has it. Wait, I didn't add charisma to User schema! I should just map attributeTag back to existing stats for now (strength, intelligence, vitality, luck). Or I'll update schema later.
-
+    if (task.attributeTag === 'charisma') domainGain.charisma = { increment: 10 };
+    if (task.attributeTag === 'discipline') domainGain.discipline = { increment: 10 };
     if (task.attributeTag === 'luck') domainGain.luck = { increment: 10 };
 
     await tx.user.update({
@@ -101,7 +120,7 @@ router.post('/:id/complete', authenticate, async (req: AuthRequest, res: Respons
     where: { userId: req.user!.id, type: 'daily' }
   });
   
-  if (dailies.length > 0 && dailies.every(d => d.completedToday || d.id === task.id)) {
+  if (dailies.length > 0 && dailies.every(d => d.completedToday)) {
     // User completed all dailies! Send guild message
     const member = await prisma.guildMember.findFirst({
       where: { userId: req.user!.id },
@@ -125,7 +144,7 @@ router.post('/:id/complete', authenticate, async (req: AuthRequest, res: Respons
 });
 
 router.delete('/:id', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
-  const { id } = req.params;
+  const id = getParam(req.params.id);
   const task = await prisma.task.findUnique({ where: { id } });
 
   if (!task || task.userId !== req.user!.id) {

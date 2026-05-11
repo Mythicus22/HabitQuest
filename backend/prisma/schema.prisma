@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-  url      = "file:./dev.db"
+  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -14,14 +14,14 @@ model User {
   level        Int      @default(1)
   xp           Int      @default(0)
   gold         Int      @default(0)
-  hp           Int      @default(50)
-  maxHp        Int      @default(50)
-  strength     Int      @default(10)
-  intelligence Int      @default(10)
-  vitality     Int      @default(10)
-  luck         Int      @default(10)
-  charisma     Int      @default(10)
-  discipline   Int      @default(10)
+  hp           Int      @default(0)
+  maxHp        Int      @default(0)
+  strength     Int      @default(0)
+  intelligence Int      @default(0)
+  vitality     Int      @default(0)
+  luck         Int      @default(0)
+  charisma     Int      @default(0)
+  discipline   Int      @default(0)
   avatarUrl    String?
 
   tasks         Task[]

@@ -1,5 +1,7 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import type { CorsOptions } from 'cors';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 import authRoutes from './routes/auth';
@@ -15,21 +17,50 @@ import { JWT_SECRET } from './middleware/auth';
 const app = express();
 const PORT = process.env.PORT || 3000;
 const httpServer = createServer(app);
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const corsOptions: CorsOptions = {
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error(`CORS blocked origin: ${origin}`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
 
 export const io = new Server(httpServer, {
-  cors: {
-    origin: '*',
-  }
+  cors: corsOptions,
 });
 
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
+
+app.get('/api/health', (_req, res) => {
+  res.json({ ok: true, service: 'habit-quest-api' });
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/rewards', rewardRoutes);
 app.use('/api/guilds', guildRoutes);
 app.use('/api/users', userRoutes);
+
+app.use((err: Error, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (err.message.startsWith('CORS blocked origin')) {
+    res.status(403).json({ error: err.message });
+    return;
+  }
+
+  next(err);
+});
 
 io.on('connection', (socket) => {
   console.log('User connected to socket:', socket.id);
@@ -54,6 +85,7 @@ io.on('connection', (socket) => {
       });
       
       io.to(`guild_${guildId}`).emit('receiveMessage', msg);
+      io.to(`guild_${guildId}`).emit('new_message', msg);
     } catch (e) {
       console.error('sendMessage error:', e);
     }
@@ -64,6 +96,26 @@ io.on('connection', (socket) => {
   });
 });
 
+httpServer.on('error', (error: NodeJS.ErrnoException) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Port ${PORT} is already in use. Set PORT to a free port or stop the other server.`);
+    process.exit(1);
+  }
+
+  console.error('HTTP server error:', error);
+  process.exit(1);
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled promise rejection:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught exception:', error);
+  process.exit(1);
+});
+
 httpServer.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  console.log(`CORS origins: ${allowedOrigins.join(', ')}`);
 });

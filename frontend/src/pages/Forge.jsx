@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useAudio } from '../context/AudioContext';
 import { useNavigate } from 'react-router-dom';
+import { apiUrl, authHeaders } from '../lib/api';
 
 const Forge = () => {
   const { token, refreshUser } = useAuth();
@@ -18,11 +19,11 @@ const Forge = () => {
     if (!title) return;
 
     playClick();
-    await fetch('http://localhost:3000/api/tasks', {
+    await fetch(apiUrl('/api/tasks'), {
       method: 'POST',
       headers: {
+        ...authHeaders(token),
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify({ title, type, goldReward: type === 'habit' ? 0 : goldReward, attributeTag })
     });

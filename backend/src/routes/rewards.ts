@@ -3,6 +3,7 @@ import prisma from '../prisma';
 import { authenticate, AuthRequest } from '../middleware/auth';
 
 const router = Router();
+const getParam = (value: string | string[]) => Array.isArray(value) ? value[0] : value;
 
 router.get('/', authenticate, async (req: AuthRequest, res: Response) => {
   const rewards = await prisma.reward.findMany({ where: { userId: req.user!.id } });
@@ -29,7 +30,7 @@ router.get('/inventory', authenticate, async (req: AuthRequest, res: Response) =
 });
 
 router.post('/:id/purchase', authenticate, async (req: AuthRequest, res: Response): Promise<void> => {
-  const rewardId = req.params.id;
+  const rewardId = getParam(req.params.id);
   const reward = await prisma.reward.findUnique({ where: { id: rewardId } });
 
   if (!reward || reward.userId !== req.user!.id) {
@@ -63,12 +64,12 @@ router.post('/:id/purchase', authenticate, async (req: AuthRequest, res: Respons
 });
 
 router.delete('/inventory/:id', authenticate, async (req: AuthRequest, res: Response) => {
-  await prisma.inventoryItem.delete({ where: { id: req.params.id } });
+  await prisma.inventoryItem.delete({ where: { id: getParam(req.params.id) } });
   res.json({ success: true });
 });
 
 router.delete('/:id', authenticate, async (req: AuthRequest, res: Response) => {
-  await prisma.reward.delete({ where: { id: req.params.id } });
+  await prisma.reward.delete({ where: { id: getParam(req.params.id) } });
   res.json({ success: true });
 });
 

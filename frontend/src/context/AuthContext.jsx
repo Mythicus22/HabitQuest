@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
+import { apiUrl, authHeaders } from '../lib/api';
 
 const AuthContext = createContext();
 
@@ -11,8 +12,8 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      fetch('http://localhost:3000/api/auth/me', {
-        headers: { 'Authorization': `Bearer ${token}` }
+      fetch(apiUrl('/api/auth/me'), {
+        headers: authHeaders(token)
       })
       .then(res => {
         if (!res.ok) throw new Error('Invalid token');
@@ -33,7 +34,7 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   const login = async (username, password) => {
-    const res = await fetch('http://localhost:3000/api/auth/login', {
+    const res = await fetch(apiUrl('/api/auth/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
@@ -50,7 +51,7 @@ export const AuthProvider = ({ children }) => {
 
     if (avatarFile) {
       try {
-        const sigRes = await fetch('http://localhost:3000/api/auth/upload-signature');
+        const sigRes = await fetch(apiUrl('/api/auth/upload-signature'));
         const { timestamp, signature, apiKey, cloudName } = await sigRes.json();
 
         const formData = new FormData();
@@ -71,7 +72,7 @@ export const AuthProvider = ({ children }) => {
       }
     }
 
-    const res = await fetch('http://localhost:3000/api/auth/register', {
+    const res = await fetch(apiUrl('/api/auth/register'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password, avatarUrl })
@@ -91,8 +92,8 @@ export const AuthProvider = ({ children }) => {
 
   const refreshUser = async () => {
     if (token) {
-      const res = await fetch('http://localhost:3000/api/auth/me', {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const res = await fetch(apiUrl('/api/auth/me'), {
+        headers: authHeaders(token)
       });
       if (res.ok) {
         setUser(await res.json());
